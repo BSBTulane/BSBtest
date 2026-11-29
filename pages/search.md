@@ -370,7 +370,7 @@ document.addEventListener("DOMContentLoaded", function () {
         </a>
 
         <div class="bsb-search-nav-menu">
-          <a href="{{ '/subjects.html' | relative_url }}">Genres</a>
+          <a href="{{ '/genres.html' | relative_url }}">Genres</a>
           <a href="{{ '/subjects.html' | relative_url }}">Keywords</a>
           <a href="{{ '/locations.html' | relative_url }}">States</a>
           <a href="{{ '/authors/' | relative_url }}">Authors</a>
@@ -519,7 +519,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <a
         class="bsb-search-link-card gold"
-        href="{{ '/subjects.html' | relative_url }}"
+        href="{{ '/genres.html' | relative_url }}"
       >
         Search by Genres →
       </a>
