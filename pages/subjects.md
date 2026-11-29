@@ -114,10 +114,11 @@ cloud-fields: site.data.theme.subjects-fields
 
   body.bsb-keywords-body #cloud-div-subject-creator::before {
     content: "Browse Keywords";
+    display: block;
     flex: 0 0 100%;
     width: 100%;
-    max-width: 1500px;
-    margin: 0 auto 4px;
+    max-width: none;
+    margin: 0 0 18px;
     color: #1c1917;
     font-family: "DM Sans", Arial, sans-serif;
     font-size: clamp(27px, 2.4vw, 36px);
@@ -128,12 +129,13 @@ cloud-fields: site.data.theme.subjects-fields
 
   body.bsb-keywords-body #cloud-div-subject-creator::after {
     content: "Larger terms appear more frequently in the collection.";
+    display: block;
     flex: 0 0 100%;
     width: 100%;
-    max-width: 1500px;
+    max-width: none;
     order: -1;
-    margin: 0 auto 16px;
-    padding-bottom: 20px;
+    margin: 0 0 18px;
+    padding-bottom: 22px;
     border-bottom: 1px solid rgba(28, 25, 23, 0.10);
     color: #6d6862;
     font-size: 15px;
@@ -191,39 +193,71 @@ cloud-fields: site.data.theme.subjects-fields
     outline: none;
   }
 
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud7,
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud8 {
+    padding: 11px 17px !important;
+  }
+
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud9,
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud10 {
+    padding: 13px 20px !important;
+  }
+
   /*
     Keep frequency visible, but make the size range more controlled
     than CollectionBuilder's default cloud.
   */
-  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud1,
-  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud2 {
-    font-size: 14px !important;
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud1 {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    opacity: 0.82;
   }
 
-  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud3,
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud2 {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    opacity: 0.86;
+  }
+
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud3 {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+  }
+
   body.bsb-keywords-body #cloud-div-subject-creator .tagcloud4 {
     font-size: 16px !important;
+    font-weight: 500 !important;
   }
 
-  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud5,
-  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud6 {
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud5 {
     font-size: 19px !important;
+    font-weight: 500 !important;
   }
 
-  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud7,
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud6 {
+    font-size: 23px !important;
+    font-weight: 500 !important;
+  }
+
+  body.bsb-keywords-body #cloud-div-subject-creator .tagcloud7 {
+    font-size: 28px !important;
+    font-weight: 600 !important;
+  }
+
   body.bsb-keywords-body #cloud-div-subject-creator .tagcloud8 {
-    font-size: 22px !important;
+    font-size: 34px !important;
     font-weight: 600 !important;
   }
 
   body.bsb-keywords-body #cloud-div-subject-creator .tagcloud9 {
-    font-size: 26px !important;
-    font-weight: 600 !important;
+    font-size: 42px !important;
+    font-weight: 700 !important;
   }
 
   body.bsb-keywords-body #cloud-div-subject-creator .tagcloud10 {
-    font-size: 30px !important;
-    font-weight: 600 !important;
+    font-size: 52px !important;
+    font-weight: 700 !important;
+    line-height: 1.05 !important;
   }
 
   /* Hide any original Markdown heading/description that the cloud
@@ -263,12 +297,16 @@ cloud-fields: site.data.theme.subjects-fields
       padding: 8px 11px !important;
     }
 
+    body.bsb-keywords-body #cloud-div-subject-creator .tagcloud8 {
+      font-size: 25px !important;
+    }
+
     body.bsb-keywords-body #cloud-div-subject-creator .tagcloud9 {
-      font-size: 23px !important;
+      font-size: 31px !important;
     }
 
     body.bsb-keywords-body #cloud-div-subject-creator .tagcloud10 {
-      font-size: 26px !important;
+      font-size: 38px !important;
     }
   }
 
