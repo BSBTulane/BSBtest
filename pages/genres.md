@@ -63,45 +63,51 @@ document.addEventListener("DOMContentLoaded", function () {
 
   .bsb-genres-intro {
     position: relative;
-    width: 100%;
-    min-height: 468px;
-    padding: 78px 24px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+    overflow: hidden;
+    padding: 92px 32px 68px;
     background:
-      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-6.png' | relative_url }}")
+      linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)),
+      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
       center center / cover no-repeat;
   }
 
   .bsb-genres-intro-inner {
-    width: min(1268px, 100%);
+    width: min(1180px, 100%);
     margin: 0 auto;
-    padding: 54px 18px 50px;
+  }
 
-    background: rgba(128, 161, 158, 0.58);
+  .bsb-genres-kicker {
+    margin: 0 0 16px;
+    color: #6e7568;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 
   .bsb-genres-intro h1 {
-    margin: 0 0 46px;
-    color: #1c1917;
-
+    margin: 0 0 20px;
+    color: var(--bsb-black);
     font-family: "DM Sans", Arial, sans-serif;
-    font-size: clamp(44px, 4vw, 58px);
-    font-weight: 400;
-    line-height: 1.08;
+    font-size: clamp(44px, 5vw, 68px);
+    font-weight: 600;
+    line-height: 1.05;
   }
 
   .bsb-genres-intro p {
+    max-width: 720px;
     margin: 0;
-    color: #1c1917;
+    color: #514d49;
+    font-size: clamp(20px, 1.6vw, 24px);
+    line-height: 1.5;
+  }
 
-    font-family: "Figtree", Arial, sans-serif;
-    font-size: clamp(19px, 1.55vw, 24px);
-    font-weight: 400;
-    line-height: 1.45;
+  .bsb-genres-intro-rule {
+    width: 108px;
+    height: 3px;
+    margin: 30px 0 0;
+    border: 0;
+    background: var(--bsb-gold);
   }
 
   /* -----------------------------------------
@@ -110,8 +116,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
   .bsb-genres-section {
     padding: 72px 32px 96px;
-    background: #ffffff;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.81), rgba(255, 255, 255, 0.81)),
+      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
+      center center / cover no-repeat;
   }
+
+
+  .bsb-genres-legend {
+    width: min(1180px, 100%);
+    margin: 0 auto 30px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  .bsb-genres-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #514d49;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .bsb-genres-legend-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    flex: 0 0 18px;
+  }
+
+  .bsb-genres-legend-swatch.literary { background: #cbbac9; }
+  .bsb-genres-legend-swatch.scholarly { background: #9ec4c0; }
+  .bsb-genres-legend-swatch.instructional { background: #c0c9ad; }
+  .bsb-genres-legend-swatch.format { background: #d7c7b0; }
 
   .bsb-genres-grid {
     width: min(1180px, 100%);
@@ -123,13 +164,18 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   .bsb-genre-card {
+    --card-bg: #9ec4c0;
+    --card-hover: #86aaa6;
+    --card-label: #2d4642;
+    --card-title: #121110;
+
     position: relative;
     display: flex;
     align-items: center;
     min-height: 118px;
     padding: 24px;
 
-    background: #97c0bc;
+    background: var(--card-bg);
     border: 0;
     border-radius: 12px;
     box-shadow: none;
@@ -145,10 +191,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
   .bsb-genre-card:hover,
   .bsb-genre-card:focus-visible {
-    background: #80a19e;
+    background: var(--card-hover);
     transform: translateY(-3px);
     box-shadow: 0 10px 22px rgba(28, 25, 23, 0.10);
     outline: none;
+  }
+
+  /*
+    Semantic genre families.
+    Color now communicates the kind of material rather than grid position.
+  */
+
+  /* Literary & Creative */
+  .bsb-genre-card.genre-literary {
+    --card-bg: #cbbac9;
+    --card-hover: #b3a1b1;
+    --card-label: #4c3e4b;
+  }
+
+  /* Historical & Scholarly */
+  .bsb-genre-card.genre-scholarly {
+    --card-bg: #9ec4c0;
+    --card-hover: #86aaa6;
+    --card-label: #29413d;
+  }
+
+  /* Practical & Instructional */
+  .bsb-genre-card.genre-instructional {
+    --card-bg: #c0c9ad;
+    --card-hover: #aab394;
+    --card-label: #46503a;
+  }
+
+  /* Formats & Cultural Works */
+  .bsb-genre-card.genre-format {
+    --card-bg: #d7c7b0;
+    --card-hover: #c2af94;
+    --card-label: #594a38;
   }
 
   .bsb-genre-card::before {
@@ -201,8 +280,12 @@ document.addEventListener("DOMContentLoaded", function () {
     width: 25px;
     height: 25px;
     display: block;
-    fill: currentColor;
-    stroke: none;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .bsb-genre-label {
@@ -211,13 +294,14 @@ document.addEventListener("DOMContentLoaded", function () {
     align-self: end;
 
     margin: 0;
-    color: #26312f;
+    color: var(--card-label);
 
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.10em;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    white-space: normal;
   }
 
   .bsb-genre-title-row {
@@ -233,7 +317,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   .bsb-genre-title {
     margin: 0;
-    color: #080808;
+    color: var(--card-title);
 
     font-family: "Figtree", Arial, sans-serif;
     font-size: 20px;
@@ -275,16 +359,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   @media (max-width: 700px) {
     .bsb-genres-intro {
-      min-height: 340px;
-      padding: 46px 20px;
-    }
-
-    .bsb-genres-intro-inner {
-      padding: 38px 22px 34px;
-    }
-
-    .bsb-genres-intro h1 {
-      margin-bottom: 28px;
+      padding: 64px 22px 50px;
     }
 
     .bsb-genres-section {
@@ -319,20 +394,6 @@ document.addEventListener("DOMContentLoaded", function () {
 <div class="bsb-genres-page">
 
   <!-- =========================================
-       INTRO
-       ========================================= -->
-
-  <section class="bsb-genres-intro">
-    <div class="bsb-genres-intro-inner">
-      <h1>Genres</h1>
-      <p>
-        Recovering the 1884 Woman’s Literary Department for the
-        21<sup>st</sup> Century
-      </p>
-    </div>
-  </section>
-
-  <!-- =========================================
        SHARED NAVIGATION
        ========================================= -->
 
@@ -363,208 +424,242 @@ document.addEventListener("DOMContentLoaded", function () {
   </nav>
 
   <!-- =========================================
+       INTRO
+       ========================================= -->
+
+  <section class="bsb-genres-intro">
+    <div class="bsb-genres-intro-inner">
+      <p class="bsb-genres-kicker">Search the Sisterhood</p>
+      <h1>Genres</h1>
+      <p>
+        Select a genre to explore works represented in the Sisterhood collection.
+      </p>
+      <hr class="bsb-genres-intro-rule">
+    </div>
+  </section>
+
+  <!-- =========================================
        GENRE CARDS
        ========================================= -->
 
   <section class="bsb-genres-section" aria-label="Browse genres">
+    <div class="bsb-genres-legend" aria-label="Genre category color key">
+      <span class="bsb-genres-legend-item">
+        <span class="bsb-genres-legend-swatch literary" aria-hidden="true"></span>
+        Literary &amp; Creative
+      </span>
+      <span class="bsb-genres-legend-item">
+        <span class="bsb-genres-legend-swatch scholarly" aria-hidden="true"></span>
+        Historical &amp; Scholarly
+      </span>
+      <span class="bsb-genres-legend-item">
+        <span class="bsb-genres-legend-swatch instructional" aria-hidden="true"></span>
+        Practical &amp; Instructional
+      </span>
+      <span class="bsb-genres-legend-item">
+        <span class="bsb-genres-legend-swatch format" aria-hidden="true"></span>
+        Formats &amp; Cultural Works
+      </span>
+    </div>
+
     <div class="bsb-genres-grid">
 
-      <a class="bsb-genre-card" href="{{ '/genre/advice-literature/' | relative_url }}">
+      <a class="bsb-genre-card genre-instructional" href="{{ '/genre/advice-literature/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.2c3.1-.7 5.8-.3 8 1.3v14.3c-2.2-1.5-4.9-2-8-1.3V4.2Zm18 0c-3.1-.7-5.8-.3-8 1.3v14.3c2.2-1.5 4.9-2 8-1.3V4.2Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M5 4.5h10a3 3 0 0 1 3 3V19H8a3 3 0 0 0-3 3V4.5Z"/><path d="M8 19h11V7.5"/><path d="M8 8h6M8 11h7"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Practical & Instructional</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Advice Literature</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/biography/' | relative_url }}">
+      <a class="bsb-genre-card genre-scholarly" href="{{ '/genre/biography/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c.4-5.3 3.1-8 8-8s7.6 2.7 8 8H4Z"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.6-4 2.8-6 6.5-6s5.9 2 6.5 6"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Historical & Scholarly</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Biography</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/cookbook/' | relative_url }}">
+      <a class="bsb-genre-card genre-instructional" href="{{ '/genre/cookbook/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h2v6h1V3h2v6h1V3h2v5.2c0 2.2-1.1 3.6-3 4.2V21H7v-8.6c-2-.6-3-2-3-4.2V3Zm12.5 0c2.8 1.7 3.7 5.7 1.4 9.2V21h-2.2v-7.9c-1.4-.5-2.2-1.8-2.2-3.4 0-2.8 1.2-5.3 3-6.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M7 3v7M4.5 3v4.5A2.5 2.5 0 0 0 7 10h0a2.5 2.5 0 0 0 2.5-2.5V3M7 10v11"/><path d="M15.5 3c2 2 2.5 5.5 0 8v10"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Practical & Instructional</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Cookbook</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/drama/' | relative_url }}">
+      <a class="bsb-genre-card genre-literary" href="{{ '/genre/drama/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.7c3.4-1.2 6.4-.9 9 .8v6.1c0 4-2.2 6.9-4.5 8.1C5.2 18.5 3 15.6 3 11.6V4.7Zm2.8 4.2a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm3.5 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM6.3 13c.8.9 1.6 1.3 2.5 1.3s1.8-.4 2.4-1.3H6.3Z"/><path d="M12 5.5c2.5-1.4 5.5-1.5 9-.3v6.4c0 4-2.2 6.9-4.5 8.1-1.2-.6-2.4-1.8-3.2-3.3.7-1.4 1.2-3.1 1.2-4.8V7.2c-.8-.7-1.6-1.2-2.5-1.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M4 5.5c3-1 5.5-.8 8 .5v6c0 3.5-2 6-4 7-2-1-4-3.5-4-7v-6.5Z"/><path d="M12 6c2.4-1.1 5-.9 8 .2v6c0 3.5-2 6-4 7-1.5-.7-2.8-2.2-3.5-4"/><path d="M6.4 9h.1M9.5 9h.1M6.5 14c1 .8 2 .8 3 0"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Literary & Creative</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Drama</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/essays/' | relative_url }}">
+      <a class="bsb-genre-card genre-literary" href="{{ '/genre/essays/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M512 0C460.22 3.56 96.44 38.2 71.01 287.61c-3.09 26.66-4.84 53.44-5.99 80.24l178.87-178.69c6.25-6.25 16.4-6.25 22.65 0s6.25 16.38 0 22.63L7.04 471.03c-9.38 9.37-9.38 24.57 0 33.94 9.38 9.37 24.59 9.37 33.98 0l57.13-57.07c42.09-.14 84.15-2.53 125.96-7.36 53.48-5.44 97.02-26.47 132.58-56.54H255.74l146.79-48.88c11.25-14.89 21.37-30.71 30.45-47.12h-81.14l106.54-53.21C500.29 132.86 510.19 26.26 512 0z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M5 20c4-7 8-12 14-16"/><path d="M8 16c3 .5 6-1 8-4"/><path d="M11 11c2 .2 4-.6 5.5-2.5"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Literary & Creative</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Essays</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/history/' | relative_url }}">
+      <a class="bsb-genre-card genre-scholarly" href="{{ '/genre/history/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v3c0 3.2-1.6 5.7-4 7 2.4 1.3 4 3.8 4 7v3H6v-3c0-3.2 1.6-5.7 4-7-2.4-1.3-4-3.8-4-7V2Zm3 3c0 2.3 1.1 4 3 5 1.9-1 3-2.7 3-5H9Zm6 14c0-2.3-1.1-4-3-5-1.9 1-3 2.7-3 5h6Z"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3.5 2"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Historical & Scholarly</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">History</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/manuscript/' | relative_url }}">
+      <a class="bsb-genre-card genre-format" href="{{ '/genre/manuscript/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h11a3 3 0 0 1 3 3v14H8a4 4 0 0 0-4 3V5a3 3 0 0 1 2-3Zm2 5v2h8V7H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M9.5 8h5M9.5 11h5M9.5 14h3.5"/><path d="M5 6h2M17 18h2"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Formats & Cultural Works</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Manuscript</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/memoir/' | relative_url }}">
+      <a class="bsb-genre-card genre-literary" href="{{ '/genre/memoir/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3V3Zm4 3v2h8V6H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z"/><path d="M15 3h3v7l-1.5-1-1.5 1V3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M5 5.5h6a3 3 0 0 1 3 3V20a3 3 0 0 0-3-3H5V5.5Z"/><path d="M19 5.5h-5v14.5a3 3 0 0 1 3-3h2V5.5Z"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Literary & Creative</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Memoir</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/music/' | relative_url }}">
+      <a class="bsb-genre-card genre-format" href="{{ '/genre/music/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v11.2A4 4 0 1 0 11 19V8.3l7-1.6v6.5A4 4 0 1 0 20 17V3L9 5.5V4Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M9 18V6l9-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="15.5" cy="16" r="2.5"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Formats & Cultural Works</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Music</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/novel/' | relative_url }}">
+      <a class="bsb-genre-card genre-literary" href="{{ '/genre/novel/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5c3.2-.8 6-.3 8.2 1.5v14.2C9 18.6 6.2 18 3 18.8V4.5Zm18 0c-3.2-.8-6-.3-8.2 1.5v14.2c2.2-1.6 5-2.2 8.2-1.4V4.5Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M4.5 5h6A3.5 3.5 0 0 1 14 8.5V20a3.5 3.5 0 0 0-3.5-3.5h-6V5Z"/><path d="M19.5 5h-2A3.5 3.5 0 0 0 14 8.5V20a3.5 3.5 0 0 1 3.5-3.5h2V5Z"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Literary & Creative</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Novel</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/pamphlet/' | relative_url }}">
+      <a class="bsb-genre-card genre-format" href="{{ '/genre/pamphlet/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5V2Zm9 1.8V8h4.2L14 3.8ZM8 11v2h8v-2H8Zm0 4v2h8v-2H8Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v4h4M9 11h6M9 14h6"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Formats & Cultural Works</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Pamphlet</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/periodical/' | relative_url }}">
+      <a class="bsb-genre-card genre-format" href="{{ '/genre/periodical/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h15v16h-2V5H5v14h11v2H3V3Z"/><path d="M7 7h7v5H7V7Zm0 7h3v2H7v-2Zm4 0h3v2h-3v-2Z"/><path d="M18 7h3v12a2 2 0 0 1-2 2h-1V7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M4 5h13v14H4z"/><path d="M7 8h7M7 11h7M7 14h3"/><path d="M17 8h3v9a2 2 0 0 1-2 2h-1"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Formats & Cultural Works</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Periodical</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/poetry/' | relative_url }}">
+      <a class="bsb-genre-card genre-literary" href="{{ '/genre/poetry/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M512 0C460.22 3.56 96.44 38.2 71.01 287.61c-3.09 26.66-4.84 53.44-5.99 80.24l178.87-178.69c6.25-6.25 16.4-6.25 22.65 0s6.25 16.38 0 22.63L7.04 471.03c-9.38 9.37-9.38 24.57 0 33.94 9.38 9.37 24.59 9.37 33.98 0l57.13-57.07c42.09-.14 84.15-2.53 125.96-7.36 53.48-5.44 97.02-26.47 132.58-56.54H255.74l146.79-48.88c11.25-14.89 21.37-30.71 30.45-47.12h-81.14l106.54-53.21C500.29 132.86 510.19 26.26 512 0z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M5 20c5-8 9-12 14-16"/><path d="M9 16c1.5.5 3.3.1 5-1.2"/><path d="M12 11c1.5.2 3-.5 4.2-1.7"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Literary & Creative</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Poetry</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/reference/' | relative_url }}">
+      <a class="bsb-genre-card genre-scholarly" href="{{ '/genre/reference/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.75 4.75 2.1-2.1-4.75-4.75A7.5 7.5 0 0 0 10.5 3Zm0 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m14.5 14.5 5 5"/><path d="M8.5 9h4M8.5 12h3"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Historical & Scholarly</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Reference</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/religious-instruction/' | relative_url }}">
+      <a class="bsb-genre-card genre-instructional" href="{{ '/genre/religious-instruction/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v5h5v4h-5v11h-4V11H5V7h5V2Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M5 6h6a3 3 0 0 1 3 3v10a3 3 0 0 0-3-3H5V6Z"/><path d="M19 6h-2a3 3 0 0 0-3 3v10a3 3 0 0 1 3-3h2V6Z"/><path d="M12 3v3M10.5 4.5h3"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Practical & Instructional</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Religious Instruction</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/report/' | relative_url }}">
+      <a class="bsb-genre-card genre-scholarly" href="{{ '/genre/report/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4V2Zm3 14h2v3H7v-3Zm4-5h2v8h-2v-8Zm4-4h2v12h-2V7ZM7 5v2h10V5H7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 15v-3M12 15V9M15 15v-5M9 7h6"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Historical & Scholarly</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Report</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/scholarly-work/' | relative_url }}">
+      <a class="bsb-genre-card genre-scholarly" href="{{ '/genre/scholarly-work/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 8 12 3l10.5 5L12 13 1.5 8Z"/><path d="M5 11.2V16c4.5 3.5 9.5 3.5 14 0v-4.8L12 14.5 5 11.2Z"/><path d="M21 9.5h2V16h-2V9.5Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 12v4c2.8 2 7.2 2 10 0v-4M21 9v6"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Historical & Scholarly</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Scholarly Work</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/stories/' | relative_url }}">
+      <a class="bsb-genre-card genre-literary" href="{{ '/genre/stories/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12a4 4 0 0 1 4 4v9H9l-5 4v-4H3V4Zm4 4v2h8V8H7Zm0 4v2h6v-2H7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M5 5.5h6a3 3 0 0 1 3 3V20a3 3 0 0 0-3-3H5V5.5Z"/><path d="M19 5.5h-5v14.5a3 3 0 0 1 3-3h2V5.5Z"/><path d="m18.5 3 .5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5.5-1.2Z"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Literary & Creative</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Stories</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/textbook/' | relative_url }}">
+      <a class="bsb-genre-card genre-scholarly" href="{{ '/genre/textbook/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h15v5H4V3Zm2 7h15v5H6v-5ZM3 17h15v4H3v-4Z"/><path d="M7 4h2v3H7V4Zm3 7h2v3h-2v-3Zm-4 7h2v2H6v-2Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M6 5h12v4H6zM5 10h12v4H5zM7 15h12v4H7z"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Historical & Scholarly</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Textbook</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
 
-      <a class="bsb-genre-card" href="{{ '/genre/travel-narrative/' | relative_url }}">
+      <a class="bsb-genre-card genre-format" href="{{ '/genre/travel-narrative/' | relative_url }}">
         <div class="bsb-genre-card-inner">
           <span class="bsb-genre-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.7 8 12 8 12s8-6.3 8-12a8 8 0 0 0-8-8Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
           </span>
-          <span class="bsb-genre-label">Genre</span>
+          <span class="bsb-genre-label">Formats & Cultural Works</span>
           <span class="bsb-genre-title-row"><span class="bsb-genre-title">Travel Narrative</span><span class="bsb-genre-arrow">→</span></span>
         </div>
       </a>
