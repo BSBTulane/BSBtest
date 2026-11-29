@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
     justify-content: center;
 
     background:
-      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-6.webp' | relative_url }}")
+      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-6.png' | relative_url }}")
       center center / cover no-repeat;
   }
 
