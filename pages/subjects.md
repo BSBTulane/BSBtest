@@ -10,9 +10,19 @@ cloud-fields: site.data.theme.subjects-fields
 
 <style>
   body.bsb-keywords-body {
-    background: #ffffff;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.81), rgba(255, 255, 255, 0.81)),
+      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
+      center top / cover no-repeat;
     color: #1c1917;
     font-family: "Figtree", Arial, sans-serif;
+  }
+
+  body.bsb-keywords-body main#maincontent {
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.81), rgba(255, 255, 255, 0.81)),
+      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
+      center center / cover no-repeat;
   }
 
   body.bsb-keywords-body #maincontent > .container,
@@ -47,12 +57,10 @@ cloud-fields: site.data.theme.subjects-fields
     margin-right: calc(50% - 50vw);
     padding: 78px 28px 64px;
     overflow: hidden;
-    background: linear-gradient(
-      135deg,
-      #faf9f6 0%,
-      #eef3ef 48%,
-      #f4eef2 100%
-    );
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)),
+      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
+      center center / cover no-repeat;
   }
 
   .bsb-keywords-intro::after {
@@ -127,9 +135,9 @@ cloud-fields: site.data.theme.subjects-fields
     margin: 54px auto 86px !important;
     padding: 44px 36px !important;
 
-    background: #faf9f6 !important;
+    background: rgba(250, 249, 246, 0.88) !important;
     border: 1px solid rgba(164, 174, 150, 0.48) !important;
-    border-radius: 0 !important;
+    border-radius: 12px !important;
     box-shadow: 0 14px 36px rgba(28, 25, 23, 0.07);
   }
 
@@ -166,11 +174,11 @@ cloud-fields: site.data.theme.subjects-fields
     margin: 0 !important;
     padding: 9px 14px !important;
 
-    background: #ffffff !important;
-    border: 1px solid rgba(128, 161, 158, 0.70) !important;
-    border-radius: 2px !important;
+    background: #97c0bc !important;
+    border: 0 !important;
+    border-radius: 7px !important;
 
-    color: #1c1917 !important;
+    color: #0a0a0a !important;
     font-family: "Figtree", Arial, sans-serif !important;
     font-weight: 500 !important;
     line-height: 1.25 !important;
@@ -186,28 +194,24 @@ cloud-fields: site.data.theme.subjects-fields
       box-shadow 0.16s ease;
   }
 
-  body.bsb-keywords-body #cloud-div-subject-creator a:nth-of-type(4n + 1) {
-    border-color: rgba(128, 161, 158, 0.72) !important;
-  }
-
   body.bsb-keywords-body #cloud-div-subject-creator a:nth-of-type(4n + 2) {
-    border-color: rgba(164, 174, 150, 0.82) !important;
+    background: #a9c8c4 !important;
   }
 
   body.bsb-keywords-body #cloud-div-subject-creator a:nth-of-type(4n + 3) {
-    border-color: rgba(195, 171, 186, 0.86) !important;
+    background: #b9c3ad !important;
   }
 
   body.bsb-keywords-body #cloud-div-subject-creator a:nth-of-type(4n) {
-    border-color: rgba(212, 175, 55, 0.75) !important;
+    background: #c9b2c0 !important;
   }
 
   body.bsb-keywords-body #cloud-div-subject-creator a:hover,
   body.bsb-keywords-body #cloud-div-subject-creator a:focus-visible {
     transform: translateY(-2px);
-    background: #eef4f3 !important;
-    border-color: #80a19e !important;
-    color: #1c1917 !important;
+    background: #80a19e !important;
+    border-color: transparent !important;
+    color: #0a0a0a !important;
     box-shadow: 0 8px 18px rgba(28, 25, 23, 0.09) !important;
     outline: none;
   }

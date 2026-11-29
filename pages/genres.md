@@ -65,7 +65,10 @@ document.addEventListener("DOMContentLoaded", function () {
     position: relative;
     overflow: hidden;
     padding: 92px 32px 68px;
-    background: linear-gradient(135deg, #faf9f6 0%, #eef4f3 52%, #f6f0f4 100%);
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)),
+      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
+      center center / cover no-repeat;
   }
 
   .bsb-genres-intro-inner {
@@ -113,161 +116,157 @@ document.addEventListener("DOMContentLoaded", function () {
 
   .bsb-genres-section {
     padding: 72px 32px 96px;
-    background: #ffffff;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.81), rgba(255, 255, 255, 0.81)),
+      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
+      center center / cover no-repeat;
   }
 
   .bsb-genres-grid {
     width: min(1180px, 100%);
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
   }
 
   .bsb-genre-card {
-    --card-accent: var(--bsb-green);
-    --card-tint: #f1f3ef;
-
     position: relative;
     display: flex;
-    min-height: 188px;
-    padding: 26px 24px 24px;
-    overflow: hidden;
+    align-items: center;
+    min-height: 118px;
+    padding: 24px;
 
-    border: 1px solid rgba(28, 25, 23, 0.10);
-    background: var(--card-tint);
+    background: #97c0bc;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
 
-    color: var(--bsb-black) !important;
+    color: #0a0a0a !important;
     text-decoration: none !important;
 
     transition:
-      transform 0.18s ease,
-      box-shadow 0.18s ease,
-      border-color 0.18s ease;
-  }
-
-  .bsb-genre-card:nth-child(4n + 1) {
-    --card-accent: #80a19e;
-    --card-tint: #eef4f3;
-  }
-
-  .bsb-genre-card:nth-child(4n + 2) {
-    --card-accent: #a4ae96;
-    --card-tint: #f1f3ef;
-  }
-
-  .bsb-genre-card:nth-child(4n + 3) {
-    --card-accent: #c3abba;
-    --card-tint: #f6f0f4;
-  }
-
-  .bsb-genre-card:nth-child(4n) {
-    --card-accent: #d4af37;
-    --card-tint: #faf6e9;
-  }
-
-  .bsb-genre-card::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 5px;
-    background: var(--card-accent);
-    transition: width 0.18s ease;
+      background-color 0.15s ease,
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
   }
 
   .bsb-genre-card:hover,
   .bsb-genre-card:focus-visible {
-    transform: translateY(-5px);
-    border-color: var(--card-accent);
-    box-shadow: 0 16px 30px rgba(28, 25, 23, 0.10);
+    background: #80a19e;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(28, 25, 23, 0.10);
     outline: none;
   }
 
-  .bsb-genre-card:hover::before,
-  .bsb-genre-card:focus-visible::before {
-    width: 9px;
+  .bsb-genre-card::before {
+    content: none !important;
   }
 
   .bsb-genre-card-inner {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 57px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 20px;
+    row-gap: 4px;
+    align-items: center;
   }
 
+  /*
+    Icon treatment intentionally matches the Join-page contributor cards:
+    black SVG, compact gold square, rounded corners.
+  */
   .bsb-genre-icon {
-    width: 52px;
-    height: 52px;
-    margin-bottom: 24px;
-    display: inline-flex;
+    box-sizing: content-box;
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    width: 25px;
+    height: 25px;
+    margin: 0;
+    padding: 16px;
+
+    display: flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid color-mix(in srgb, var(--card-accent) 65%, #1c1917 35%);
-    background: rgba(255, 255, 255, 0.68);
-    color: var(--bsb-black);
+    color: #0a0a0a;
+    background: #d4af37;
 
-    transition:
-      background-color 0.18s ease,
-      color 0.18s ease,
-      transform 0.18s ease;
+    border: 0;
+    border-radius: 7px;
+
+    transition: transform 0.15s ease;
   }
 
   .bsb-genre-card:hover .bsb-genre-icon,
   .bsb-genre-card:focus-visible .bsb-genre-icon {
-    background: var(--card-accent);
-    transform: translateY(-2px);
+    transform: scale(1.04);
   }
 
   .bsb-genre-icon svg {
-    width: 28px;
-    height: 28px;
+    width: 25px;
+    height: 25px;
+    display: block;
+
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.65;
+    stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
   .bsb-genre-label {
-    margin: auto 0 8px;
-    color: #6b665f;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+
+    margin: 0;
+    color: #26312f;
+
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.10em;
     text-transform: uppercase;
   }
 
   .bsb-genre-title-row {
+    grid-column: 2 / 4;
+    grid-row: 2;
+
     width: 100%;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
   }
 
   .bsb-genre-title {
     margin: 0;
-    color: var(--bsb-black);
-    font-family: "DM Sans", Arial, sans-serif;
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.25;
+    color: #080808;
+
+    font-family: "Figtree", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
   }
 
   .bsb-genre-arrow {
     flex: 0 0 auto;
-    margin-bottom: 2px;
-    color: var(--bsb-black);
-    font-size: 24px;
+    color: #0a0a0a;
+    font-size: 22px;
     line-height: 1;
+
     transform: translateX(0);
-    transition: transform 0.18s ease;
+    transition: transform 0.15s ease;
   }
 
   .bsb-genre-card:hover .bsb-genre-arrow,
   .bsb-genre-card:focus-visible .bsb-genre-arrow {
-    transform: translateX(5px);
+    transform: translateX(4px);
   }
 
   .bsb-genres-note {
@@ -302,13 +301,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     .bsb-genre-card {
-      min-height: 160px;
+      min-height: 108px;
+      padding: 20px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .bsb-genre-card,
-    .bsb-genre-card::before,
     .bsb-genre-icon,
     .bsb-genre-arrow {
       transition: none;
