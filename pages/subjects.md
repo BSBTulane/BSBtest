@@ -92,26 +92,32 @@ cloud-fields: site.data.theme.subjects-fields
 
   body.bsb-keywords-body #cloud-div-subject-creator {
     position: relative;
+
+    /* Full-screen keyword section: break out of CollectionBuilder's container */
+    width: 100vw;
+    min-height: 100vh;
+    margin: 0 calc(50% - 50vw) !important;
+    padding: 76px clamp(28px, 6vw, 110px) 92px !important;
+
     display: flex;
     flex-wrap: wrap;
+    align-content: center;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-
-    width: 100%;
-    margin: 54px auto 86px !important;
-    padding: 44px 36px !important;
+    gap: 14px;
 
     background: #faf9f6 !important;
-    border: 1px solid rgba(164, 174, 150, 0.48) !important;
-    border-radius: 12px !important;
-    box-shadow: 0 14px 36px rgba(28, 25, 23, 0.07);
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
   }
 
   body.bsb-keywords-body #cloud-div-subject-creator::before {
     content: "Browse Keywords";
     flex: 0 0 100%;
-    margin: 0 0 4px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto 4px;
     color: #1c1917;
     font-family: "DM Sans", Arial, sans-serif;
     font-size: clamp(27px, 2.4vw, 36px);
@@ -123,8 +129,10 @@ cloud-fields: site.data.theme.subjects-fields
   body.bsb-keywords-body #cloud-div-subject-creator::after {
     content: "Larger terms appear more frequently in the collection.";
     flex: 0 0 100%;
+    width: 100%;
+    max-width: 1500px;
     order: -1;
-    margin: 0 0 16px;
+    margin: 0 auto 16px;
     padding-bottom: 20px;
     border-bottom: 1px solid rgba(28, 25, 23, 0.10);
     color: #6d6862;
@@ -245,9 +253,10 @@ cloud-fields: site.data.theme.subjects-fields
     }
 
     body.bsb-keywords-body #cloud-div-subject-creator {
+      min-height: 100vh;
       gap: 9px;
-      margin-top: 38px !important;
-      padding: 28px 18px !important;
+      margin: 0 calc(50% - 50vw) !important;
+      padding: 52px 20px 64px !important;
     }
 
     body.bsb-keywords-body #cloud-div-subject-creator a {
@@ -273,6 +282,19 @@ cloud-fields: site.data.theme.subjects-fields
       transform: none;
     }
   }
+
+  /* ==================================================
+     SHARED BSB FOOTER
+     ================================================== */
+
+  .bsb-keywords-footer-wrap {
+    display: none;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+
 </style>
 
 <script>
@@ -343,6 +365,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const observer = new MutationObserver(formatKeywordLabels);
     observer.observe(cloud, { childList: true, subtree: true });
   }
+
+  /*
+    The cloud layout inserts the generated keyword cloud after page content.
+    Move the shared BSB footer beneath that generated section so the page ends
+    with the same BSB divider + black footer used throughout the site.
+  */
+  const footerWrap = document.querySelector(".bsb-keywords-footer-wrap");
+  if (cloud && footerWrap) {
+    cloud.insertAdjacentElement("afterend", footerWrap);
+    footerWrap.style.display = "block";
+  }
 });
 </script>
 
@@ -390,3 +423,8 @@ document.addEventListener("DOMContentLoaded", function () {
   Use this word cloud visualization to browse keywords and subjects.
   Word size is determined by frequency and all words link to a corresponding collection search.
 </div>
+
+<div class="bsb-keywords-footer-wrap">
+  {% include bsb-footer.html %}
+</div>
+
