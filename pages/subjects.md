@@ -10,20 +10,11 @@ cloud-fields: site.data.theme.subjects-fields
 
 <style>
   body.bsb-keywords-body {
-    background:
-      linear-gradient(rgba(255, 255, 255, 0.81), rgba(255, 255, 255, 0.81)),
-      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
-      center top / cover no-repeat;
+    background: #ffffff;
     color: #1c1917;
     font-family: "Figtree", Arial, sans-serif;
   }
 
-  body.bsb-keywords-body main#maincontent {
-    background:
-      linear-gradient(rgba(255, 255, 255, 0.81), rgba(255, 255, 255, 0.81)),
-      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
-      center center / cover no-repeat;
-  }
 
   body.bsb-keywords-body #maincontent > .container,
   body.bsb-keywords-body main > .container {
@@ -53,70 +44,46 @@ cloud-fields: site.data.theme.subjects-fields
   .bsb-keywords-intro {
     position: relative;
     width: 100vw;
+    min-height: 468px;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
-    padding: 78px 28px 64px;
-    overflow: hidden;
+    padding: 78px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     background:
-      linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)),
-      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png' | relative_url }}")
+      url("{{ '/assets/img/bsb/Copy-of-This-Beautiful-Sisterhood-of-Books-6.webp' | relative_url }}")
       center center / cover no-repeat;
   }
 
-  .bsb-keywords-intro::after {
-    content: "";
-    position: absolute;
-    right: -85px;
-    bottom: -120px;
-    width: 330px;
-    height: 330px;
-    border: 1px solid rgba(212, 175, 55, 0.24);
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 38px rgba(212, 175, 55, 0.045),
-      0 0 0 76px rgba(128, 161, 158, 0.035);
-    pointer-events: none;
-  }
-
   .bsb-keywords-intro-inner {
-    position: relative;
-    z-index: 1;
-    width: min(1124px, 100%);
+    width: min(1268px, 100%);
     margin: 0 auto;
-  }
+    padding: 54px 18px 50px;
 
-  .bsb-keywords-kicker {
-    margin: 0 0 14px;
-    color: #70786b;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    background: rgba(128, 161, 158, 0.58);
   }
 
   .bsb-keywords-intro h1 {
-    margin: 0 0 18px;
+    margin: 0 0 46px;
     color: #1c1917;
+
     font-family: "DM Sans", Arial, sans-serif;
-    font-size: clamp(42px, 5vw, 64px);
-    font-weight: 600;
-    line-height: 1.05;
+    font-size: clamp(44px, 4vw, 58px);
+    font-weight: 400;
+    line-height: 1.08;
   }
 
   .bsb-keywords-intro p {
-    max-width: 760px;
     margin: 0;
-    color: #57524d;
-    font-size: clamp(19px, 1.55vw, 23px);
-    line-height: 1.55;
-  }
+    color: #1c1917;
 
-  .bsb-keywords-rule {
-    width: 104px;
-    height: 3px;
-    margin: 28px 0 0;
-    border: 0;
-    background: #d4af37;
+    font-family: "Figtree", Arial, sans-serif;
+    font-size: clamp(19px, 1.55vw, 24px);
+    font-weight: 400;
+    line-height: 1.45;
   }
 
   /* ==================================================
@@ -135,7 +102,7 @@ cloud-fields: site.data.theme.subjects-fields
     margin: 54px auto 86px !important;
     padding: 44px 36px !important;
 
-    background: rgba(250, 249, 246, 0.88) !important;
+    background: #faf9f6 !important;
     border: 1px solid rgba(164, 174, 150, 0.48) !important;
     border-radius: 12px !important;
     box-shadow: 0 14px 36px rgba(28, 25, 23, 0.07);
@@ -265,7 +232,16 @@ cloud-fields: site.data.theme.subjects-fields
     }
 
     .bsb-keywords-intro {
-      padding: 58px 20px 48px;
+      min-height: 340px;
+      padding: 46px 20px;
+    }
+
+    .bsb-keywords-intro-inner {
+      padding: 38px 22px 34px;
+    }
+
+    .bsb-keywords-intro h1 {
+      margin-bottom: 28px;
     }
 
     body.bsb-keywords-body #cloud-div-subject-creator {
@@ -370,6 +346,16 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<section class="bsb-keywords-intro">
+  <div class="bsb-keywords-intro-inner">
+    <h1>Keywords</h1>
+    <p>
+      Recovering the 1884 Woman’s Literary Department for the
+      21<sup>st</sup> Century
+    </p>
+  </div>
+</section>
+
 <div class="bsb-keywords-nav-wrap">
   <nav class="bsb-search-nav" aria-label="Sisterhood navigation">
     <div class="bsb-search-nav-inner">
@@ -397,18 +383,6 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
   </nav>
 </div>
-
-<section class="bsb-keywords-intro">
-  <div class="bsb-keywords-intro-inner">
-    <p class="bsb-keywords-kicker">Search the Sisterhood</p>
-    <h1>Keywords</h1>
-    <p>
-      Explore recurring people, themes, subjects, and ideas across the
-      Sisterhood collection. Select any keyword to view matching records.
-    </p>
-    <hr class="bsb-keywords-rule">
-  </div>
-</section>
 
 <div class="bsb-keywords-source-note">
   ## Browse Keywords
