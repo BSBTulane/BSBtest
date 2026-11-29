@@ -596,11 +596,7 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
       </a>
     </div>
-
-    <p class="bsb-genres-note">
-      Browse by genre to move from the collection as a whole into more focused groups of works.
-    </p>
-  </section>
+</section>
 
 </div>
 
