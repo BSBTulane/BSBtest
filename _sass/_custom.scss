@@ -1,142 +1,3985 @@
 /*
-    Put your custom SCSS here!
-    This allows you to override any CollectionBuilder or Bootstrap CSS without modifying the base theme files directly.
+  Put your custom SCSS here!
+  This allows you to override any CollectionBuilder or Bootstrap CSS
+  without modifying the base theme files directly.
 */
+
+
+/* ==================================================
+   FONTS
+   ================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap");
+
+
+/* ==================================================
+   AUTHOR PAGE STYLES
+   ================================================== */
 
 .author-profile {
   --author-green: #3f6b4f;
   --author-ink: #1a1a1a;
   --author-gray: #6b6b6b;
+
   max-width: 900px;
   margin: 0 auto;
-  font-family: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  font-family:
+    "Alegreya Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+
   color: var(--author-ink);
 }
 
-
-/* Header: portrait + title/byline side by side */
 .author-header {
   display: grid;
   grid-template-columns: minmax(220px, 320px) 1fr;
   gap: 2.5rem;
   align-items: start;
+
   margin-top: 2.5rem;
   margin-bottom: 1.5rem;
 }
+
 .author-portrait-figure {
   margin: 0;
   text-align: center;
 }
+
 .author-portrait {
   width: 100%;
   max-width: 320px;
   height: auto;
+
   display: block;
   margin: 0 auto;
 }
+
 .author-portrait-caption {
   text-align: center;
+
   font-size: 0.95rem;
   font-style: normal;
+
   color: var(--author-ink);
+
   margin-top: 0.75rem;
 }
+
 .author-header-text h1 {
-  font-family: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    "Alegreya Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+
   color: var(--author-green);
+
   font-weight: 700;
   font-size: 2.75rem;
+
   margin: 0 0 0.75rem;
 }
+
 .author-byline {
-  font-family: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    "Alegreya Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+
   color: var(--author-ink);
+
   font-size: 1rem;
+
   margin: 0;
 }
 
 .author-rule {
   border: none;
   border-top: 2px solid var(--author-ink);
+
   width: 220px;
+
   margin: 2rem auto;
 }
 
 .author-summary {
   color: var(--author-green);
+
   font-weight: 700;
   font-size: 1.15rem;
   line-height: 1.6;
+
   max-width: 720px;
+
   text-align: center;
+
   margin: 1.5rem auto;
 }
 
 .author-essay {
   max-width: 700px;
+
   font-family: "Alegreya Sans", sans-serif;
+
   font-size: 1.15rem;
   line-height: 1.85;
 }
 
 .author-essay h2 {
   font-family: "Alegreya Sans", sans-serif;
+
   font-weight: 700;
   font-size: 1.9rem;
 }
 
 .author-essay p {
   font-family: "Alegreya Sans", sans-serif;
+
   font-weight: 400;
-  font-size: unquote("clamp(20px, 1.25rem + ((1vw - 3.2px) * 0.37), 24px)");
+
+  font-size: unquote(
+    "clamp(20px, 1.25rem + ((1vw - 3.2px) * 0.37), 24px)"
+  );
+
   margin-bottom: 1.2rem;
 }
 
-/* Captioned inline images within the essay body */
 .body-image {
   display: block;
+
   max-width: 480px;
   width: 100%;
   height: auto;
+
   margin: 2rem auto 0.5rem;
 }
+
 .body-image-caption {
   max-width: 480px;
+
   margin: 0 auto 2rem;
+
   text-align: center;
+
   font-size: 0.85rem;
   font-style: italic;
+
   color: var(--author-gray);
 }
 
-/* Pull quotes */
 .pull-quote {
   border-left: 3px solid var(--author-ink);
+
   padding-left: 1.25rem;
+
   margin: 2rem 0;
 }
+
 .pull-quote p:first-child {
   font-weight: 700;
   font-style: italic;
   font-size: 1.1rem;
+
   margin-bottom: 0.5rem;
 }
+
 .pull-quote p:last-child {
   font-style: italic;
   font-size: 0.95rem;
+
   color: var(--author-ink);
+
   margin: 0;
 }
 
 .author-works {
   margin-top: 3rem;
+
   border-top: 1px solid #c9c9c9;
+
   padding-top: 1.5rem;
 }
 
 .back-link {
   margin-top: 2rem;
 }
+
 .back-link a {
   color: var(--author-green);
+}
+
+
+/* ==================================================
+   BEAUTIFUL SISTERHOOD HOMEPAGE
+   ================================================== */
+
+.bsb-home {
+  --bsb-black: #1c1917;
+  --bsb-gray: #71717a;
+  --bsb-green: #a4ae96;
+  --bsb-purple: #c3abba;
+  --bsb-off-white: #faf9f6;
+  --bsb-gold: #d4af37;
+  --bsb-blue: #80a19e;
+  --bsb-card-border: #edf2f7;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--bsb-black);
+
+  background: #ffffff;
+
+  font-family: "Figtree", Arial, sans-serif;
+}
+
+.bsb-home *,
+.bsb-home *::before,
+.bsb-home *::after {
+  box-sizing: border-box;
+}
+
+.bsb-home p {
+  color: var(--bsb-black);
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(20px, 1.25rem + ((1vw - 3.2px) * 0.37), 24px)"
+  );
+
+  line-height: 1.4;
+}
+
+.bsb-home a {
+  color: var(--bsb-black);
+  text-decoration: none;
+}
+
+.bsb-home a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==================================================
+   HOMEPAGE HERO
+   ================================================== */
+
+.bsb-hero {
+  position: relative;
+
+  min-height: 994px;
+
+  margin: 0;
+
+  background:
+    linear-gradient(
+      rgba(185, 193, 181, 0.20),
+      rgba(185, 193, 181, 0.20)
+    ),
+    url("../img/bsb/hero.png");
+
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bsb-hero-box {
+  width: 100%;
+
+  position: relative;
+
+  text-align: center;
+
+  padding: 80px 30px;
+
+  background: rgba(128, 161, 158, 0.68);
+}
+
+.bsb-hero h1 {
+  max-width: 1300px;
+
+  margin: 0 auto 55px;
+
+  color: var(--bsb-black);
+
+  font-family: "Playfair Display", Georgia, serif;
+
+  font-size: unquote(
+    "clamp(33.419px, 2.089rem + ((1vw - 3.2px) * 2.461), 60px)"
+  );
+
+  font-style: normal;
+  font-weight: 400;
+
+  line-height: 1.2;
+
+  text-transform: uppercase;
+}
+
+.bsb-hero h1 em {
+  font-style: italic;
+}
+
+.bsb-hero p {
+  max-width: 1100px;
+
+  margin: 0 auto;
+
+  color: var(--bsb-black);
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(24px, 1.5rem + ((1vw - 3.2px) * 0.741), 32px)"
+  );
+
+  line-height: 1.4;
+}
+
+
+/* ==================================================
+   ABOUT
+   ================================================== */
+
+.bsb-about {
+  background: #ffffff;
+
+  margin: 0;
+
+  padding:
+    unquote("clamp(60px, 12vw, 120px)")
+    unquote("clamp(20px, 4vw, 40px)");
+}
+
+.bsb-about-grid {
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+
+  column-gap: 32px;
+  row-gap: 32px;
+
+  align-items: start;
+}
+
+.bsb-about-text h2 {
+  margin: 0 0 45px;
+
+  color: var(--bsb-black);
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(40px, 2.5rem + ((1vw - 3.2px) * 1.296), 54px)"
+  );
+
+  font-style: normal;
+  font-weight: 600;
+
+  line-height: 1.3;
+}
+
+.bsb-about-text h2 em {
+  font-style: italic;
+}
+
+.bsb-about-text p {
+  margin: 0 0 28px;
+}
+
+.bsb-about-text a,
+.bsb-about-images a {
+  color: var(--bsb-black);
+  text-decoration: none;
+}
+
+.bsb-about-text a:hover,
+.bsb-about-images a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==================================================
+   MAIN EXPOSITION FIGURE
+   ================================================== */
+
+.bsb-main-figure {
+  width: 100%;
+
+  margin: 35px 0 38px;
+
+  text-align: center;
+}
+
+.bsb-main-figure img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  margin: 0;
+}
+
+.bsb-main-figure figcaption {
+  margin-top: 12px;
+
+  color: var(--bsb-black);
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.37), 18px)"
+  );
+
+  font-weight: 300;
+
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+
+/* ==================================================
+   ABOUT RIGHT COLUMN
+   ================================================== */
+
+.bsb-about-images {
+  width: 100%;
+}
+
+.bsb-about-images figure {
+  margin: 0;
+}
+
+.bsb-eminent-figure img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  border: 1px solid var(--bsb-green);
+
+  box-shadow: 12px 12px 50px 0 var(--bsb-green);
+}
+
+.bsb-eminent-details {
+  margin-top: 20px;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  color: var(--bsb-black);
+}
+
+.bsb-eminent-details summary {
+  cursor: pointer;
+
+  color: var(--bsb-black);
+
+  font-size: 18px;
+
+  line-height: 1.45;
+}
+
+.bsb-eminent-details p {
+  margin: 18px 0 0;
+
+  font-size: unquote(
+    "clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.37), 18px)"
+  );
+
+  line-height: 1.4;
+}
+
+.bsb-side-divider {
+  border: 0;
+  border-top: 2px solid rgba(28, 25, 23, 0.4);
+
+  width: 100px;
+
+  margin: 35px auto;
+}
+
+.bsb-side-figure {
+  width: 100%;
+
+  text-align: center;
+}
+
+.bsb-side-figure img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  margin: 0 auto;
+}
+
+.bsb-side-figure figcaption {
+  margin-top: 12px;
+
+  color: var(--bsb-black);
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.37), 18px)"
+  );
+
+  font-weight: 300;
+
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+
+/* ==================================================
+   EXPLORE THE COLLECTION
+   ================================================== */
+
+.bsb-explore {
+  background: #ffffff;
+
+  padding: 48px 0 70px;
+}
+
+.bsb-gold-rule {
+  border: 0;
+  border-top: 2px solid #d4af37;
+
+  width: calc(100% - 440px);
+
+  max-width: 1215px;
+
+  margin: 0 auto 58px;
+}
+
+.bsb-explore > h2 {
+  margin: 0 0 55px;
+
+  text-align: center;
+
+  color: #1c1917;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(36px, 2.25rem + ((1vw - 3.2px) * 1.111), 48px)"
+  );
+
+  font-weight: 600;
+
+  line-height: 1.3;
+}
+
+.bsb-explore-grid {
+  max-width: 1215px;
+
+  margin: 0 auto;
+
+  padding: 48px 85px 40px;
+
+  background: #faf9f6;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  column-gap: 70px;
+  row-gap: 40px;
+}
+
+
+/* ==================================================
+   EXPLORE CARDS
+   Source-matched hover behavior
+   ================================================== */
+
+.bsb-card {
+  position: relative;
+
+  display: block;
+
+  min-height: 215px;
+
+  margin-top: 36px;
+
+  padding: 52px 20px 22px;
+
+  border: 5px solid #edf2f7;
+
+  background: transparent;
+
+  color: #1c1917;
+}
+
+.bsb-card h3 {
+  margin: 0 0 14px;
+
+  color: #2d3748;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 20px;
+
+  font-weight: 400;
+
+  line-height: 1.3;
+}
+
+.bsb-card h3 a {
+  color: #2d3748 !important;
+  text-decoration: none !important;
+}
+
+.bsb-card h3 a:hover,
+.bsb-card h3 a:focus {
+  color: #2d3748 !important;
+  text-decoration: underline !important;
+}
+
+.bsb-card p {
+  margin: 0;
+
+  color: #2d3748;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 18px;
+
+  font-weight: 400;
+
+  line-height: 1.4;
+}
+
+
+/* ==================================================
+   EXPLORE ICONS
+   ================================================== */
+
+.bsb-icon {
+  position: absolute;
+
+  top: -42px;
+  left: 20px;
+
+  width: 84px;
+  height: 84px;
+
+  padding: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 5px solid #eeeeee;
+
+  color: rgba(0, 0, 0, 0.9);
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.bsb-icon svg {
+  display: block;
+
+  width: 45px;
+  height: 45px;
+}
+
+
+/* SEARCH — OG normal/hover colors */
+
+.bsb-icon-blue {
+  background: #80a19e;
+}
+
+.bsb-card-search:hover .bsb-icon,
+.bsb-card-search:focus-within .bsb-icon {
+  color: #edf2f7;
+  background: #3182ce;
+  border-color: #eeeeee;
+}
+
+
+/* STUDY — OG normal/hover colors */
+
+.bsb-icon-green {
+  background: #a4ae96;
+  border-color: #faf9f6;
+}
+
+.bsb-card-study:hover .bsb-icon,
+.bsb-card-study:focus-within .bsb-icon {
+  color: #edf2f7;
+  background: #2b6cb0;
+  border-color: #eeeeee;
+}
+
+
+/* JOIN — OG normal/hover colors */
+
+.bsb-icon-purple {
+  background: #c3abba;
+}
+
+.bsb-card-join:hover .bsb-icon,
+.bsb-card-join:focus-within .bsb-icon {
+  color: #edf2f7;
+  background: #1a202c;
+  border-color: #eeeeee;
+}
+
+
+/*
+  The original WordPress page makes only the title itself a link.
+  Hovering anywhere inside a card changes its icon, while hovering
+  directly over Search!, Study!, or Join! underlines that title.
+*/
+
+/* ==================================================
+   BSB DIVIDER
+   ================================================== */
+
+.bsb-footer-title {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+}
+
+.bsb-footer-title::before,
+.bsb-footer-title::after {
+  content: "";
+
+  flex: 1;
+
+  height: 4px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #d4af37 0,
+      #d4af37 1px,
+      transparent 1px,
+      transparent 3px,
+      #d4af37 3px,
+      #d4af37 4px
+    );
+}
+
+.bsb-footer-title span {
+  padding: 0 16px;
+
+  color: #80a19e;
+
+  background: #ffffff;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 42px;
+
+  font-weight: 400;
+
+  line-height: 1.1;
+}
+
+
+/* ==================================================
+   EXPAND THE SISTERHOOD
+   ================================================== */
+
+.bsb-expand {
+  width: 100%;
+
+  margin: 0;
+
+  padding: 60px max(20px, calc((100vw - 1215px) / 2));
+
+  background: #faf9f6;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1.1fr;
+
+  column-gap: 70px;
+
+  align-items: center;
+}
+
+.bsb-expand-text {
+  width: 100%;
+
+  padding-left: 0;
+}
+
+.bsb-expand h2 {
+  margin: 0 0 18px;
+
+  color: #1c1917;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 42px;
+
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+.bsb-expand p {
+  margin: 0 0 16px;
+
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 16px;
+
+  line-height: 1.4;
+}
+
+.bsb-footer-label {
+  margin-top: 0;
+
+  color: #1c1917 !important;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 16px;
+
+  font-weight: 400;
+}
+
+
+/* ==================================================
+   FOOTER BUTTONS
+   ================================================== */
+
+.bsb-buttons {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 24px;
+
+  flex-wrap: wrap;
+}
+
+.bsb-button {
+  display: inline-block;
+
+  padding: 14px 18px;
+
+  border: 0;
+
+  color: #1c1917 !important;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  text-transform: uppercase;
+
+  text-decoration: none !important;
+}
+
+.bsb-button-blue {
+  background: #80a19e;
+}
+
+.bsb-button-purple {
+  background: #c3abba;
+}
+
+
+/* ==================================================
+   EXPAND IMAGE
+   ================================================== */
+
+.bsb-expand-image {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: flex-end;
+}
+
+.bsb-expand-image img {
+  display: block;
+
+  width: 100%;
+
+  max-width: 590px;
+
+  height: auto;
+
+  border-radius: 0;
+
+  box-shadow:
+    0 0 55px 5px #a4ae96,
+    0 0 12px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ==================================================
+   HOMEPAGE / FOOTER TABLET
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+  .bsb-about-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .bsb-explore-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 40px;
+
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .bsb-expand {
+    max-width: calc(100% - 40px);
+
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: 40px;
+
+    padding: 55px 20px;
+  }
+
+  .bsb-expand-image img {
+    max-width: 100%;
+  }
+
+}
+
+
+/* ==================================================
+   HOMEPAGE / FOOTER MOBILE
+   ================================================== */
+
+@media (max-width: 767px) {
+
+  .bsb-hero {
+    min-height: 650px;
+
+    background-attachment: scroll;
+  }
+
+  .bsb-hero-box {
+    padding: 60px 20px;
+  }
+
+  .bsb-hero h1 {
+    margin-bottom: 35px;
+  }
+
+  .bsb-about {
+    padding: 70px 20px;
+  }
+
+  .bsb-about-grid {
+    grid-template-columns: 1fr;
+
+    gap: 55px;
+  }
+
+  .bsb-about-text h2 {
+    margin-bottom: 30px;
+  }
+
+  .bsb-gold-rule {
+    width: calc(100% - 40px);
+
+    margin-bottom: 40px;
+  }
+
+  .bsb-explore {
+    padding: 45px 20px 60px;
+  }
+
+  .bsb-explore > h2 {
+    margin-bottom: 45px;
+  }
+
+  .bsb-explore-grid {
+    padding: 45px 25px 35px;
+
+    grid-template-columns: 1fr;
+
+    gap: 65px;
+  }
+
+  .bsb-card {
+    min-height: auto;
+  }
+
+  .bsb-footer-title span {
+    font-size: 34px;
+  }
+
+  .bsb-footer-title::before,
+  .bsb-footer-title::after {
+    height: 1px;
+  }
+
+  .bsb-expand {
+    max-width: calc(100% - 40px);
+
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+
+    padding: 50px 20px;
+  }
+
+  .bsb-expand h2 {
+    font-size: 36px;
+  }
+
+  .bsb-expand-image {
+    justify-content: center;
+  }
+
+  .bsb-expand-image img {
+    max-width: 510px;
+  }
+
+  .bsb-buttons {
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* ==================================================
+   SEARCH THE SISTERHOOD PAGE
+   ================================================== */
+
+.bsb-search-page {
+  --bsb-black: #1c1917;
+  --bsb-green: #a4ae96;
+  --bsb-purple: #c3abba;
+  --bsb-off-white: #faf9f6;
+  --bsb-gold: #d4af37;
+  --bsb-blue: #80a19e;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--bsb-black);
+
+  background: #ffffff;
+
+  font-family: "Figtree", Arial, sans-serif;
+}
+
+.bsb-search-page *,
+.bsb-search-page *::before,
+.bsb-search-page *::after {
+  box-sizing: border-box;
+}
+
+.bsb-search-page p {
+  color: var(--bsb-black);
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 20px;
+
+  line-height: 1.45;
+}
+
+.bsb-search-page a {
+  color: var(--bsb-black);
+
+  text-decoration: none;
+}
+
+.bsb-search-page a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==================================================
+   SEARCH PAGE HERO
+   ================================================== */
+
+.bsb-search-hero {
+  min-height: 445px;
+
+  padding: 0 20px;
+
+  background:
+    linear-gradient(
+      rgba(185, 193, 181, 0.18),
+      rgba(185, 193, 181, 0.18)
+    ),
+    url("../img/bsb/hero.png");
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-repeat: no-repeat;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.bsb-search-hero-box {
+  width: 100%;
+
+  max-width: 1215px;
+
+  padding: 60px 20px;
+
+  background: rgba(128, 161, 158, 0.54);
+}
+
+.bsb-search-hero h1 {
+  margin: 0 0 48px;
+
+  color: var(--bsb-black);
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(40px, 2.5rem + ((1vw - 3.2px) * 1.111), 52px)"
+  );
+
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+.bsb-search-hero p {
+  margin: 0;
+
+  color: var(--bsb-black);
+
+  font-size: unquote(
+    "clamp(20px, 1.25rem + ((1vw - 3.2px) * 0.556), 26px)"
+  );
+
+  line-height: 1.4;
+}
+
+
+/* ==================================================
+   SHARED BSB NAVIGATION
+   Matched to the original WordPress navigation
+   ================================================== */
+
+.bsb-search-nav {
+  position: relative;
+  z-index: 100;
+
+  width: 100%;
+  margin: 0;
+  padding: 17px 20px;
+
+  background: #ffffff;
+  border: 0;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.06);
+}
+
+.bsb-search-nav-inner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 36px;
+}
+
+.bsb-search-nav a {
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+
+  text-decoration: none;
+}
+
+.bsb-search-nav a:hover,
+.bsb-search-nav a:focus {
+  color: #1c1917;
+  text-decoration: none;
+  opacity: 1;
+}
+
+/*
+  Search item. The original WordPress navigation renders the label
+  and a separate 12x12 SVG submenu toggle side-by-side.
+*/
+.bsb-search-nav-dropdown {
+  position: relative;
+}
+
+.bsb-search-nav-dropdown > a {
+  display: inline-flex;
+  align-items: center;
+}
+
+/*
+  Recreates the exact WordPress chevron:
+  <svg width="12" height="12" viewBox="0 0 12 12">
+    <path d="M1.50002 4L6.00002 8L10.5 4" stroke-width="1.5"/>
+  </svg>
+
+  The existing "⌄" text in the Markdown is visually suppressed,
+  so every page using the shared navigation is fixed without
+  requiring each page file to be rewritten.
+*/
+.bsb-nav-arrow {
+  display: inline-block;
+  flex: 0 0 12px;
+
+  width: 12px;
+  height: 12px;
+
+  margin-left: 6px;
+
+  font-size: 0;
+  line-height: 0;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M1.50002 4L6.00002 8L10.5 4' stroke='%231c1917' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
+
+  transform: rotate(0deg);
+  transform-origin: center;
+
+  transition: transform 0.12s ease;
+}
+
+/* Flip the chevron upward while the submenu is open. */
+.bsb-search-nav-dropdown:hover .bsb-nav-arrow,
+.bsb-search-nav-dropdown:focus-within .bsb-nav-arrow {
+  transform: rotate(180deg);
+}
+
+/*
+  Original submenu sits directly below the Search item.
+  No artificial 10px gap means the pointer can move from the
+  menu label into the dropdown without the menu disappearing.
+*/
+.bsb-search-nav-menu {
+  position: absolute;
+  z-index: 1100;
+
+  top: 100%;
+  left: 0;
+
+  display: none;
+
+  min-width: 205px;
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  box-shadow: none;
+}
+
+.bsb-search-nav-menu a {
+  display: block;
+
+  width: 100%;
+  padding: 11px 20px;
+
+  color: #71717a;
+
+  font-size: 18px;
+  line-height: 1.35;
+
+  white-space: nowrap;
+}
+
+.bsb-search-nav-menu a:hover,
+.bsb-search-nav-menu a:focus {
+  color: #1c1917;
+  background: #ffffff;
+  opacity: 1;
+}
+
+/* Mouse hover + keyboard focus behavior. */
+.bsb-search-nav-dropdown:hover .bsb-search-nav-menu,
+.bsb-search-nav-dropdown:focus-within .bsb-search-nav-menu {
+  display: block;
+}
+
+/* ==================================================
+   DISCOVER THE SISTERHOOD
+   ================================================== */
+
+.bsb-discover {
+  width: 100%;
+
+  padding: 95px 20px 70px;
+
+  background: #ffffff;
+}
+
+.bsb-discover-grid {
+  width: 100%;
+
+  max-width: 1215px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 35px;
+
+  align-items: center;
+}
+
+.bsb-discover-image {
+  width: 100%;
+}
+
+.bsb-discover-image img {
+  display: block;
+
+  width: 100%;
+
+  height: auto;
+
+  box-shadow:
+    10px 10px 25px rgba(0, 0, 0, 0.22);
+}
+
+.bsb-discover-content h2 {
+  margin: 0 0 18px;
+
+  color: var(--bsb-black);
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(38px, 2.375rem + ((1vw - 3.2px) * 0.926), 48px)"
+  );
+
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+.bsb-discover-content h2 em {
+  font-style: italic;
+}
+
+.bsb-discover-content p {
+  margin: 0 0 18px;
+}
+
+.bsb-search-outline-button {
+  display: inline-block;
+
+  margin-top: 10px;
+
+  padding: 13px 18px;
+
+  border: 2px solid var(--bsb-black);
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 16px;
+
+  font-weight: 500;
+
+  text-decoration: none !important;
+}
+
+.bsb-search-outline-button:hover {
+  background: var(--bsb-black);
+
+  color: #ffffff !important;
+}
+
+.bsb-discover-bottom {
+  width: 100%;
+
+  max-width: 1215px;
+
+  margin: 50px auto 0;
+}
+
+.bsb-discover-bottom p {
+  margin: 0 0 20px;
+}
+
+.bsb-search-gold-rule {
+  border: 0;
+
+  border-top: 2px solid var(--bsb-gold);
+
+  width: 100%;
+
+  max-width: 1215px;
+
+  margin: 55px auto 0;
+}
+
+
+/* ==================================================
+   DATABASE INTRO
+   ================================================== */
+
+.bsb-database {
+  width: 100%;
+
+  padding: 75px 20px;
+
+  background: var(--bsb-off-white);
+}
+
+.bsb-database-grid {
+  width: 100%;
+
+  max-width: 1215px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 70px;
+
+  align-items: center;
+}
+
+.bsb-database h3 {
+  margin: 0 0 15px;
+
+  color: var(--bsb-black);
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 22px;
+
+  font-weight: 400;
+
+  line-height: 1.35;
+}
+
+.bsb-database h2 {
+  margin: 0;
+
+  color: var(--bsb-black);
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(36px, 2.25rem + ((1vw - 3.2px) * 0.926), 46px)"
+  );
+
+  font-weight: 600;
+
+  line-height: 1.2;
+}
+
+.bsb-database p {
+  margin: 0 0 22px;
+}
+
+.bsb-database-contact {
+  display: inline-block;
+
+  padding: 12px 18px;
+
+  background: var(--bsb-blue);
+
+  color: var(--bsb-black) !important;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  text-decoration: none !important;
+}
+
+
+/* ==================================================
+   SEARCH CATEGORY LINKS
+   ================================================== */
+
+.bsb-search-links {
+  width: 100%;
+
+  padding: 65px 20px 80px;
+
+  background: #ffffff;
+}
+
+.bsb-search-links-grid {
+  width: 100%;
+
+  max-width: 1215px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 25px;
+}
+
+.bsb-search-link-card {
+  min-height: 130px;
+
+  padding: 35px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  color: var(--bsb-black) !important;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 24px;
+
+  font-weight: 600;
+
+  line-height: 1.25;
+
+  text-decoration: none !important;
+}
+
+.bsb-search-link-card.blue {
+  background: var(--bsb-blue);
+}
+
+.bsb-search-link-card.gold {
+  background: #e5c968;
+}
+
+.bsb-search-link-card:hover {
+  filter: brightness(0.97);
+
+  text-decoration: none !important;
+}
+
+
+/* ==================================================
+   LOOKING FOR SOMETHING SPECIFIC
+   ================================================== */
+
+.bsb-specific-search {
+  width: 100%;
+
+  max-width: 1215px;
+
+  min-height: 360px;
+
+  margin: 0 auto 80px;
+
+  padding: 70px 30px;
+
+  background:
+    linear-gradient(
+      rgba(114, 130, 121, 0.80),
+      rgba(114, 130, 121, 0.80)
+    ),
+    url("../img/bsb/search-panel.png");
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-repeat: no-repeat;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+.bsb-specific-search-inner {
+  width: 100%;
+
+  max-width: 800px;
+}
+
+.bsb-specific-search h2 {
+  margin: 0 0 20px;
+
+  color: #ffffff;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: unquote(
+    "clamp(36px, 2.25rem + ((1vw - 3.2px) * 0.926), 46px)"
+  );
+
+  font-weight: 600;
+
+  line-height: 1.2;
+}
+
+.bsb-specific-search p {
+  margin: 0 0 10px;
+
+  color: #ffffff;
+
+  font-size: 20px;
+}
+
+.bsb-search-note {
+  font-size: 17px !important;
+
+  opacity: 0.9;
+}
+
+
+/* ==================================================
+   COLLECTIONBUILDER SEARCH AREA
+   ================================================== */
+
+.bsb-search-page + .container,
+.bsb-search-page ~ .container {
+  max-width: 1215px;
+}
+
+#search-container,
+.search-container {
+  font-family: "Figtree", Arial, sans-serif;
+}
+
+#search-input,
+.search-input {
+  border-radius: 0 !important;
+
+  border: 1px solid #999999 !important;
+}
+
+
+/* ==================================================
+   SEARCH PAGE TABLET
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+  .bsb-search-hero-box {
+    max-width: calc(100% - 40px);
+  }
+
+  .bsb-discover-grid {
+    gap: 30px;
+  }
+
+  .bsb-database-grid {
+    gap: 40px;
+  }
+
+  .bsb-search-links-grid {
+    gap: 20px;
+  }
+
+  .bsb-specific-search {
+    max-width: calc(100% - 40px);
+  }
+
+}
+
+
+/* ==================================================
+   SEARCH PAGE MOBILE
+   ================================================== */
+
+@media (max-width: 767px) {
+
+  .bsb-search-hero {
+    min-height: 380px;
+
+    padding: 0;
+  }
+
+  .bsb-search-hero-box {
+    max-width: 100%;
+
+    padding: 50px 20px;
+  }
+
+  .bsb-search-hero h1 {
+    margin-bottom: 30px;
+  }
+
+  .bsb-search-nav {
+    padding: 15px 20px;
+  }
+
+  .bsb-search-nav-inner {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: flex-start;
+
+    gap: 12px;
+  }
+
+  .bsb-search-nav-menu {
+    position: static;
+
+    box-shadow: none;
+
+    padding: 6px 0 0 15px;
+  }
+
+  .bsb-discover {
+    padding: 60px 20px;
+  }
+
+  .bsb-discover-grid {
+    grid-template-columns: 1fr;
+
+    gap: 35px;
+  }
+
+  .bsb-discover-bottom {
+    margin-top: 35px;
+  }
+
+  .bsb-database {
+    padding: 55px 20px;
+  }
+
+  .bsb-database-grid {
+    grid-template-columns: 1fr;
+
+    gap: 35px;
+  }
+
+  .bsb-search-links {
+    padding: 50px 20px 65px;
+  }
+
+  .bsb-search-links-grid {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .bsb-search-link-card {
+    min-height: 110px;
+
+    padding: 28px;
+
+    font-size: 22px;
+  }
+
+  .bsb-specific-search {
+    max-width: calc(100% - 40px);
+
+    min-height: 320px;
+
+    margin-bottom: 60px;
+
+    padding: 50px 20px;
+  }
+
+}
+
+/* ==================================================
+   STUDY THE SISTERHOOD
+   ================================================== */
+
+.bsb-study-page {
+  --bsb-black: #1c1917;
+  --bsb-green: #a4ae96;
+  --bsb-purple: #c3abba;
+  --bsb-off-white: #faf9f6;
+  --bsb-gold: #d4af37;
+  --bsb-blue: #80a19e;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  color: var(--bsb-black);
+  background: #ffffff;
+
+  font-family: "Figtree", Arial, sans-serif;
+}
+
+.bsb-study-page *,
+.bsb-study-page *::before,
+.bsb-study-page *::after {
+  box-sizing: border-box;
+}
+
+.bsb-study-page p,
+.bsb-study-page li {
+  color: var(--bsb-black);
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+
+/* ==================================================
+   STUDY HERO
+   ================================================== */
+
+.bsb-study-hero {
+  min-height: 445px;
+
+  padding: 0 40px;
+
+  background:
+    linear-gradient(
+      rgba(185, 193, 181, 0.20),
+      rgba(185, 193, 181, 0.20)
+    ),
+    url("../img/bsb/hero.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bsb-study-hero-box {
+  width: min(1220px, calc(100% - 120px));
+  margin: 0 auto;
+
+  padding: 70px 95px;
+
+  background: rgba(151, 176, 173, 0.58);
+
+  box-sizing: border-box;
+}
+
+.bsb-study-hero h1 {
+  margin: 0 0 45px;
+
+  color: var(--bsb-black);
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+.bsb-study-hero p {
+  margin: 0;
+
+  font-size: 24px;
+}
+
+
+/* ==================================================
+   DISCOVERY & RECOVERY
+   ================================================== */
+
+.bsb-study-discovery {
+  width: 100%;
+
+  padding: 80px 40px;
+
+  background: #ffffff;
+}
+
+.bsb-study-discovery-grid {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  gap: 55px;
+
+  align-items: center;
+}
+
+.bsb-study-discovery-image img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  border: 1px solid var(--bsb-gold);
+
+  box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.20);
+}
+
+.bsb-study-discovery-text h2 {
+  margin: 0 0 25px;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+.bsb-study-discovery-text p {
+  margin: 0 0 28px;
+}
+
+.bsb-study-discovery-text ul {
+  margin: -10px 0 30px;
+}
+
+
+/* ==================================================
+   ORIGINAL RESEARCH
+   ================================================== */
+
+.bsb-study-research {
+  width: 100%;
+
+  padding: 70px 40px 90px;
+
+  background: #fafafa;
+}
+
+.bsb-study-section-heading {
+  max-width: 1215px;
+
+  margin: 0 auto 60px;
+
+  text-align: center;
+}
+
+.bsb-study-section-heading h2 {
+  margin: 0 0 10px;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 700;
+
+  line-height: 1.2;
+}
+
+.bsb-study-section-heading p {
+  margin: 0;
+
+  font-size: 23px;
+}
+
+
+/* Featured exhibit */
+
+.bsb-study-featured {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto 75px;
+
+  padding: 24px 15px;
+
+  display: grid;
+
+  grid-template-columns: 2fr 1fr;
+
+  gap: 30px;
+
+  align-items: center;
+
+  background: #d9c467;
+}
+
+.bsb-study-featured-image img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+.bsb-study-featured-text h3 {
+  margin: 0 0 25px;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.bsb-study-featured-text h4 {
+  margin: 0 0 20px;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.bsb-study-featured-text a {
+  color: var(--bsb-black);
+
+  text-decoration: none;
+}
+
+.bsb-study-featured-text p {
+  font-size: 18px;
+}
+
+.bsb-study-outline-button {
+  display: inline-block;
+
+  margin-top: 10px;
+
+  padding: 13px 22px;
+
+  border: 1px solid #d4d4d8;
+
+  color: var(--bsb-black) !important;
+
+  background: transparent;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  text-decoration: none !important;
+}
+
+
+/* Cards */
+
+.bsb-study-subsection {
+  width: 100%;
+  max-width: 1215px;
+
+  margin: 0 auto 65px;
+}
+
+.bsb-study-subsection > h3 {
+  margin: 0 0 35px;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.bsb-study-card-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 45px;
+}
+
+.bsb-study-card {
+  display: block;
+
+  color: var(--bsb-black) !important;
+
+  text-align: center;
+
+  text-decoration: none !important;
+}
+
+.bsb-study-card img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  margin-bottom: 18px;
+}
+
+.bsb-study-card span {
+  display: block;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+
+/* ==================================================
+   TEACH THE SISTERHOOD
+   ================================================== */
+
+.bsb-study-teach {
+  width: 100%;
+
+  padding: 80px 40px;
+
+  background: #ffffff;
+}
+
+.bsb-study-teach-inner {
+  width: 100%;
+  max-width: 1215px;
+
+  margin: 0 auto;
+}
+
+.bsb-study-teach h2 {
+  margin: 0 0 25px;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 600;
+
+  line-height: 1.2;
+}
+
+.bsb-study-teach p {
+  max-width: 1050px;
+
+  margin-bottom: 30px;
+}
+
+.bsb-study-teach-grid {
+  margin-top: 40px;
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 30px;
+}
+
+.bsb-study-teach-box {
+  min-height: 135px;
+
+  padding: 30px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  font-size: 20px;
+
+  line-height: 1.4;
+}
+
+.bsb-study-teach-box.purple {
+  background: var(--bsb-purple);
+}
+
+.bsb-study-teach-box.green {
+  background: var(--bsb-green);
+}
+
+.bsb-study-teach-box.gold {
+  background: var(--bsb-gold);
+}
+
+.bsb-study-teach-box.blue {
+  background: var(--bsb-blue);
+}
+
+.bsb-study-teach-button-wrap {
+  margin-top: 55px;
+
+  text-align: center;
+}
+
+.bsb-study-teach-button {
+  display: inline-block;
+
+  padding: 18px 30px;
+
+  border: 1px solid #d4d4d8;
+
+  color: var(--bsb-black) !important;
+
+  background: var(--bsb-off-white);
+
+  font-size: 20px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  text-decoration: none !important;
+}
+
+
+/* ==================================================
+   STUDY TABLET
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+  .bsb-study-discovery-grid {
+    gap: 35px;
+  }
+
+  .bsb-study-featured {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+}
+
+
+/* ==================================================
+   STUDY MOBILE
+   ================================================== */
+
+@media (max-width: 767px) {
+
+  .bsb-study-hero {
+    min-height: 380px;
+
+    padding: 30px 20px;
+  }
+
+  .bsb-study-hero-box {
+    padding: 50px 20px;
+  }
+
+  .bsb-study-hero h1 {
+    font-size: 40px;
+  }
+
+  .bsb-study-discovery {
+    padding: 60px 20px;
+  }
+
+  .bsb-study-discovery-grid {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+  .bsb-study-discovery-text h2 {
+    font-size: 38px;
+  }
+
+  .bsb-study-research {
+    padding: 60px 20px;
+  }
+
+  .bsb-study-section-heading h2 {
+    font-size: 40px;
+  }
+
+  .bsb-study-featured {
+    grid-template-columns: 1fr;
+
+    padding: 20px;
+  }
+
+  .bsb-study-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bsb-study-teach {
+    padding: 60px 20px;
+  }
+
+  .bsb-study-teach h2 {
+    font-size: 40px;
+  }
+
+  .bsb-study-teach-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* ==================================================
+   TEACH THE SISTERHOOD PAGE
+   ================================================== */
+
+.bsb-teach-page {
+  --bsb-black: #1c1917;
+  --bsb-green: #a4ae96;
+  --bsb-purple: #c3abba;
+  --bsb-off-white: #faf9f6;
+  --bsb-gold: #d4af37;
+  --bsb-blue: #80a19e;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  color: var(--bsb-black);
+  background: #ffffff;
+
+  font-family: "Figtree", Arial, sans-serif;
+}
+
+.bsb-teach-page *,
+.bsb-teach-page *::before,
+.bsb-teach-page *::after {
+  box-sizing: border-box;
+}
+
+.bsb-teach-page p,
+.bsb-teach-page li {
+  color: var(--bsb-black);
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+
+/* ==================================================
+   TEACH HERO
+   ================================================== */
+
+.bsb-teach-hero {
+  min-height: 445px;
+
+  padding: 80px 40px;
+
+  background:
+    linear-gradient(
+      rgba(185, 193, 181, 0.20),
+      rgba(185, 193, 181, 0.20)
+    ),
+    url("../img/bsb/hero.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bsb-teach-hero-box {
+  width: 100%;
+  max-width: 1400px;
+
+  padding: 70px 25px;
+
+  background: rgba(128, 161, 158, 0.58);
+
+  box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.20);
+}
+
+.bsb-teach-hero h1 {
+  margin: 0 0 45px;
+
+  color: var(--bsb-black);
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+.bsb-teach-hero p {
+  margin: 0;
+
+  font-size: 24px;
+}
+
+
+/* ==================================================
+   EDUCATIONAL RESOURCES
+   ================================================== */
+
+.bsb-teach-intro {
+  width: 100%;
+
+  padding: 80px 40px;
+
+  background: #ffffff;
+}
+
+.bsb-teach-intro-grid {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 40px;
+
+  align-items: center;
+}
+
+.bsb-teach-intro-image img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+.bsb-teach-intro-text h2 {
+  margin: 0 0 25px;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 700;
+
+  line-height: 1.2;
+}
+
+.bsb-teach-intro-text p {
+  margin: 0 0 22px;
+}
+
+
+/* ==================================================
+   BIBLIOGRAPHY
+   ================================================== */
+
+.bsb-teach-bibliography {
+  position: relative;
+
+  width: 100%;
+
+  padding: 120px 40px;
+
+  background:
+    linear-gradient(
+      rgba(128, 161, 158, 0.30),
+      rgba(128, 161, 158, 0.30)
+    ),
+    #faf9f6;
+
+  clip-path:
+    polygon(
+      0 70px,
+      100% 0,
+      100% calc(100% - 70px),
+      0 100%
+    );
+}
+
+.bsb-teach-bibliography-inner {
+  width: 100%;
+  max-width: 860px;
+
+  margin: 0 auto;
+}
+
+.bsb-teach-bibliography h2 {
+  margin: 0 0 30px;
+
+  text-align: center;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 700;
+
+  line-height: 1.2;
+}
+
+.bsb-teach-bibliography-intro {
+  margin: 0 auto 45px;
+
+  text-align: left;
+}
+
+
+/* ==================================================
+   BIBLIOGRAPHY ACCORDIONS
+   ================================================== */
+
+.bsb-teach-accordion-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px 30px;
+}
+
+.bsb-teach-accordion {
+  width: 100%;
+
+  margin: 0;
+}
+
+.bsb-teach-accordion summary {
+  position: relative;
+
+  width: 100%;
+
+  padding: 18px 52px 18px 18px;
+
+  background: #a4ae96;
+
+  border-left: 1px solid #eeeeee;
+  border-right: 1px solid #eeeeee;
+
+  color: #1c1917;
+
+  cursor: pointer;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 20px;
+  font-weight: 400;
+
+  line-height: 1.3;
+
+  list-style: none;
+}
+
+.bsb-teach-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.bsb-teach-accordion summary span {
+  position: absolute;
+
+  top: 50%;
+  right: 18px;
+
+  transform: translateY(-50%);
+
+  color: #71717a;
+
+  font-size: 18px;
+}
+
+.bsb-teach-accordion[open] summary {
+  background: #ffffff;
+}
+
+.bsb-teach-accordion[open] summary span {
+  transform:
+    translateY(-50%)
+    rotate(180deg);
+}
+
+.bsb-teach-accordion-content {
+  padding: 20px;
+
+  background: #faf9f6;
+}
+
+.bsb-teach-accordion-content p {
+  margin: 0 0 16px;
+
+  font-size: 17px;
+}
+
+.bsb-teach-accordion-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==================================================
+   BIBLIOGRAPHY PAGE
+   ================================================== */
+
+.bsb-bib-section {
+  position: relative;
+  overflow: hidden;
+  background: #efefec;
+  padding: 110px 20px 90px;
+}
+
+/* diagonal teal background shape */
+.bsb-bib-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c9d2cf;
+  clip-path: polygon(0 70%, 100% 0, 100% 84%, 0 100%);
+  z-index: 0;
+}
+
+.bsb-bib-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.bsb-bib-title {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: 44px;
+  font-weight: 700;
+  color: #12213b;
+  line-height: 1.1;
+}
+
+.bsb-bib-intro {
+  max-width: 870px;
+  margin: 0 auto 44px;
+  font-size: 22px;
+  line-height: 1.45;
+  color: #12213b;
+  text-align: left;
+}
+
+.bsb-bib-grid {
+  max-width: 860px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 16px;
+}
+
+.bsb-bib-item {
+  background: #a8af97;
+  color: #12213b;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 0 18px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  box-shadow: none;
+}
+
+.bsb-bib-item:hover,
+.bsb-bib-item:focus {
+  color: #12213b;
+  text-decoration: none;
+}
+
+.bsb-bib-item span {
+  display: block;
+}
+
+.bsb-bib-chevron {
+  margin-left: 18px;
+  font-size: 22px;
+  line-height: 1;
+  color: #7080a0;
+  flex-shrink: 0;
+}
+
+/* if you are using details/summary */
+.bsb-bib-accordion details {
+  background: transparent;
+}
+
+.bsb-bib-accordion summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.bsb-bib-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.bsb-bib-panel {
+  background: rgba(255, 255, 255, 0.65);
+  padding: 18px 20px 8px;
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #12213b;
+}
+
+.bsb-bib-panel p,
+.bsb-bib-panel li {
+  margin-bottom: 12px;
+}
+
+.bsb-bib-panel ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* mobile */
+@media (max-width: 767px) {
+  .bsb-bib-section {
+    padding: 80px 20px 70px;
+  }
+
+  .bsb-bib-section::after {
+    clip-path: polygon(0 62%, 100% 10%, 100% 86%, 0 100%);
+  }
+
+  .bsb-bib-title {
+    font-size: 34px;
+    margin-bottom: 18px;
+  }
+
+  .bsb-bib-intro {
+    font-size: 18px;
+    margin-bottom: 30px;
+  }
+
+  .bsb-bib-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .bsb-bib-item {
+    min-height: 54px;
+    font-size: 17px;
+  }
+}
+
+/* ==================================================
+   EDUCATIONAL RESOURCE LIBRARY
+   ================================================== */
+
+.bsb-teach-library {
+  width: 100%;
+
+  padding: 90px 40px 110px;
+
+  background:
+    linear-gradient(
+      rgba(164, 174, 150, 0.30),
+      rgba(164, 174, 150, 0.30)
+    ),
+    #faf9f6;
+}
+
+.bsb-teach-library-inner {
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 0 auto;
+}
+
+.bsb-teach-library h2 {
+  margin: 0 0 35px;
+
+  text-align: center;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 400;
+
+  line-height: 1.1;
+}
+
+.bsb-teach-library-inner > p {
+  margin: 0 0 24px;
+}
+
+
+/* ==================================================
+   RESOURCE CARDS
+   ================================================== */
+
+.bsb-teach-resource-grid {
+  margin-top: 70px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 32px;
+}
+
+.bsb-teach-resource-card {
+  position: relative;
+
+  display: block;
+
+  min-height: 330px;
+
+  padding: 55px 24px 28px;
+
+  border: 5px solid #eeeeee;
+
+  background: #ffffff;
+
+  box-shadow: 0 0 14px rgba(27, 32, 44, 0.20);
+
+  color: #1c1917 !important;
+
+  text-align: center;
+
+  text-decoration: none !important;
+}
+
+.bsb-teach-resource-card:hover {
+  color: #1c1917 !important;
+
+  text-decoration: none !important;
+}
+
+.bsb-teach-resource-icon {
+  width: 92px;
+  height: 92px;
+
+  margin: -100px auto 25px;
+
+  padding: 20px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 5px solid #eeeeee;
+
+  background: #ffffff;
+
+  color: #d4af37;
+
+  font-size: 48px;
+
+  line-height: 1;
+}
+
+.bsb-teach-resource-icon svg {
+  width: 50px;
+  height: 50px;
+  display: block;
+}
+
+.bsb-teach-resource-card h3 {
+  margin: 0 0 18px;
+
+  color: #191a19;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 26px;
+  font-weight: 700;
+
+  line-height: 1.25;
+}
+
+.bsb-teach-resource-card p {
+  margin: 0;
+
+  color: #201f1f;
+
+  font-size: 18px;
+
+  line-height: 1.45;
+}
+
+
+/* ==================================================
+   TEACH TABLET
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+  .bsb-teach-intro-grid {
+    gap: 35px;
+  }
+
+  .bsb-teach-resource-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ==================================================
+   TEACH MOBILE
+   ================================================== */
+
+@media (max-width: 767px) {
+
+  .bsb-teach-hero {
+    min-height: 380px;
+
+    padding: 45px 20px;
+  }
+
+  .bsb-teach-hero-box {
+    padding: 50px 20px;
+  }
+
+  .bsb-teach-hero h1 {
+    font-size: 40px;
+  }
+
+  .bsb-teach-intro {
+    padding: 60px 20px;
+  }
+
+  .bsb-teach-intro-grid {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+  .bsb-teach-intro-text h2 {
+    font-size: 40px;
+  }
+
+  .bsb-teach-bibliography {
+    padding: 110px 20px;
+  }
+
+  .bsb-teach-bibliography h2 {
+    font-size: 40px;
+  }
+
+  .bsb-teach-accordion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bsb-teach-library {
+    padding: 70px 20px 90px;
+  }
+
+  .bsb-teach-library h2 {
+    font-size: 38px;
+  }
+
+  .bsb-teach-resource-grid {
+    grid-template-columns: 1fr;
+
+    gap: 75px;
+  }
+
+}
+
+/* ==================================================
+   CONTRIBUTE EDUCATIONAL RESOURCES
+   ================================================== */
+
+.bsb-teach-contribute {
+  width: 100%;
+
+  padding: 75px 20px 55px;
+
+  background: #f8fafc;
+}
+
+.bsb-teach-contribute-grid {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto 70px;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 90px;
+
+  align-items: start;
+}
+
+.bsb-teach-contribute-heading h3 {
+  margin: 0 0 8px;
+
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 22px;
+  font-weight: 400;
+
+  line-height: 1.25;
+}
+
+.bsb-teach-contribute-heading h2 {
+  margin: 0;
+
+  color: #1c1917;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 44px;
+  font-weight: 600;
+
+  line-height: 1.25;
+}
+
+.bsb-teach-contribute-content p {
+  margin: 0 0 34px;
+
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 20px;
+
+  line-height: 1.45;
+}
+
+.bsb-teach-contribute-content a {
+  color: #1c1917;
+}
+
+.bsb-teach-propose-button {
+  display: inline-block;
+
+  margin-top: 4px;
+
+  padding: 14px 24px;
+
+  background: #c3abba;
+
+  color: #1c1917 !important;
+
+  font-family: "Figtree", Arial, sans-serif;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  text-decoration: underline !important;
+}
+
+.bsb-teach-contribute-image {
+  width: 100%;
+  max-width: 1290px;
+
+  margin: 0 auto;
+}
+
+.bsb-teach-contribute-image img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  border-radius: 8px;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==================================================
+   CONTRIBUTE MOBILE
+   ================================================== */
+
+@media (max-width: 767px) {
+
+  .bsb-teach-contribute {
+    padding: 55px 20px 45px;
+  }
+
+  .bsb-teach-contribute-grid {
+    grid-template-columns: 1fr;
+
+    gap: 35px;
+
+    margin-bottom: 45px;
+  }
+
+  .bsb-teach-contribute-heading h2 {
+    font-size: 36px;
+  }
+
+  .bsb-teach-contribute-content p {
+    font-size: 18px;
+  }
+
+}
+
+/* ==================================================
+   JOIN THE SISTERHOOD
+   ================================================== */
+
+.bsb-join-page {
+  --bsb-black: #1c1917;
+  --bsb-green: #a4ae96;
+  --bsb-purple: #c3abba;
+  --bsb-off-white: #faf9f6;
+  --bsb-gold: #d4af37;
+  --bsb-blue: #80a19e;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  color: var(--bsb-black);
+
+  font-family: "Figtree", Arial, sans-serif;
+}
+
+.bsb-join-page *,
+.bsb-join-page *::before,
+.bsb-join-page *::after {
+  box-sizing: border-box;
+}
+
+
+/* ==================================================
+   JOIN HERO
+   ================================================== */
+
+.bsb-join-hero {
+  min-height: 445px;
+
+  padding: 80px 40px;
+
+  background:
+    linear-gradient(
+      rgba(185, 193, 181, 0.20),
+      rgba(185, 193, 181, 0.20)
+    ),
+    url("../img/bsb/hero.png");
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bsb-join-hero-box {
+  width: 100%;
+  max-width: 1400px;
+
+  padding: 70px 25px;
+
+  background: rgba(128, 161, 158, 0.58);
+}
+
+.bsb-join-hero h1 {
+  margin: 0 0 45px;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 400;
+}
+
+.bsb-join-hero p {
+  margin: 0;
+
+  font-size: 24px;
+}
+
+
+/* ==================================================
+   JOIN INTRO
+   ================================================== */
+
+.bsb-join-intro {
+  width: 100%;
+
+  padding: 80px 40px;
+
+  background: #ffffff;
+}
+
+.bsb-join-intro-grid {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 70px;
+
+  align-items: center;
+}
+
+.bsb-join-intro-image {
+  text-align: center;
+}
+
+.bsb-join-intro-image img {
+  width: 100%;
+  max-width: 500px;
+
+  height: auto;
+
+  border-radius: 100px;
+}
+
+.bsb-join-intro-text h2 {
+  margin: 0 0 25px;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 48px;
+  font-weight: 600;
+}
+
+.bsb-join-intro-text p {
+  margin: 0 0 25px;
+
+  font-size: 20px;
+
+  line-height: 1.5;
+}
+
+
+/* ==================================================
+   CONTRIBUTE
+   ================================================== */
+
+.bsb-join-contribute {
+  width: 100%;
+
+  padding: 40px 20px 90px;
+
+  background: #f4f4f1;
+}
+
+.bsb-join-contribute-inner {
+  width: 100%;
+  max-width: 1130px;
+
+  margin: 0 auto;
+}
+
+.bsb-join-contribute h2 {
+  margin: 0 0 28px;
+
+  color: #12213b;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 34px;
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  text-align: center;
+  text-transform: uppercase;
+
+  letter-spacing: 1.5px;
+}
+
+.bsb-join-contribute p,
+.bsb-join-contribute li {
+  color: #1c1917;
+
+  font-size: 19px;
+
+  line-height: 1.55;
+}
+
+.bsb-join-contribute p {
+  margin: 0 0 22px;
+}
+
+.bsb-join-contribute ul {
+  margin: 0 0 26px 24px;
+
+  padding: 0;
+}
+
+.bsb-join-contribute li {
+  margin-bottom: 6px;
+}
+
+.bsb-join-contribute a {
+  color: #1c1917;
+}
+
+
+/* ==================================================
+   JOIN ACCORDION
+   ================================================== */
+
+.bsb-join-accordion {
+  margin-top: 26px;
+}
+
+.bsb-join-accordion details {
+  margin: 0;
+
+  border: 0;
+  border-bottom: 2px solid #2a2a2a;
+
+  background: transparent;
+}
+
+.bsb-join-accordion summary {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 22px 14px;
+
+  background: transparent;
+
+  color: #1c1917;
+
+  cursor: pointer;
+
+  font-size: 21px;
+  font-weight: 400;
+
+  line-height: 1.35;
+
+  list-style: none;
+}
+
+.bsb-join-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.bsb-join-accordion summary:hover,
+.bsb-join-accordion summary:focus {
+  background: transparent;
+}
+
+.bsb-join-plus {
+  display: inline-block;
+  flex-shrink: 0;
+
+  width: 18px;
+
+  margin: 0;
+
+  color: #1c1917;
+
+  font-size: 32px;
+  font-weight: 700;
+
+  line-height: 1;
+
+  text-align: center;
+
+  transform: translateY(-1px);
+}
+
+.bsb-join-accordion details[open] .bsb-join-plus {
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.bsb-join-panel {
+  padding: 0 18px 24px 48px;
+
+  background: transparent;
+
+  color: #1c1917;
+
+  font-size: 18px;
+
+  line-height: 1.6;
+}
+
+.bsb-join-panel p {
+  margin: 0 0 18px;
+}
+
+.bsb-join-panel p:last-child,
+.bsb-join-panel ul:last-child {
+  margin-bottom: 0;
+}
+
+.bsb-join-label {
+  display: inline;
+}
+
+.bsb-join-label em {
+  font-style: italic;
+}
+
+/* ==================================================
+   JOIN CONTRIBUTE MOBILE
+   ================================================== */
+
+@media (max-width: 767px) {
+
+  .bsb-join-contribute {
+    padding-top: 35px;
+    padding-bottom: 70px;
+  }
+
+  .bsb-join-contribute h2 {
+    margin-bottom: 22px;
+
+    font-size: 28px;
+
+    letter-spacing: 1px;
+  }
+
+  .bsb-join-contribute p,
+  .bsb-join-contribute li {
+    font-size: 17px;
+  }
+
+  .bsb-join-accordion summary {
+    gap: 12px;
+
+    padding: 18px 10px;
+
+    font-size: 18px;
+  }
+
+  .bsb-join-plus {
+    width: 16px;
+
+    font-size: 28px;
+  }
+
+  .bsb-join-panel {
+    padding: 0 10px 20px 34px;
+
+    font-size: 16px;
+  }
+
+}
+
+
+/* ==================================================
+   GOLD DIVIDER
+   ================================================== */
+
+.bsb-join-gold-line {
+  width: 100%;
+  height: 2px;
+
+  background: #d4af37;
+}
+
+
+/* ==================================================
+   PROJECT TEAM
+   Source-matched values from inspected OG page
+   ================================================== */
+
+.bsb-team-section {
+  width: 100%;
+  padding: 64px 24px;
+  background: #ffffff;
+}
+
+.bsb-team-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bsb-team-title {
+  margin: 8px 0 32px;
+  text-align: center;
+  color: #1c1917;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.bsb-team-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: stretch;
+}
+
+.bsb-team-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+
+  background: #ffffff !important;
+  border: 5px solid #d4af37 !important;
+  border-radius: 30px !important;
+  box-shadow: 0 0 14px rgba(27, 32, 44, 0.2);
+
+  color: #111111;
+  overflow: hidden;
+  transition: border-radius 0.15s ease;
+}
+
+/* The OG intentionally becomes nearly square-cornered on hover. */
+.bsb-team-card:hover,
+.bsb-team-card:focus-within {
+  background: #ffffff !important;
+  border: 5px solid #d4af37 !important;
+  border-radius: 5px !important;
+  box-shadow: 0 0 14px rgba(27, 32, 44, 0.2) !important;
+}
+
+.bsb-team-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 15px 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 200px;
+  background: #d4af37;
+}
+
+.bsb-team-icon svg {
+  width: 50px;
+  height: 50px;
+  display: block;
+
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bsb-team-icon-blue svg {
+  stroke: #798070;
+}
+
+.bsb-team-icon-purple svg {
+  stroke: #7a6873;
+}
+
+.bsb-team-icon-teal svg {
+  stroke: #80a19e;
+}
+
+.bsb-team-card h3 {
+  margin: 5px 0 0;
+  color: #111111;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bsb-team-role {
+  margin: 0 0 10px;
+  color: #111111;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.bsb-team-card p:not(.bsb-team-role) {
+  margin: 0;
+  color: #161515;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.bsb-team-card em {
+  font-style: italic;
+}
+
+@media (max-width: 1024px) {
+  .bsb-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .bsb-team-section {
+    padding: 40px 20px;
+  }
+
+  .bsb-team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bsb-team-card {
+    min-height: 0;
+  }
+}
+
+
+/* ==================================================
+   CONTRIBUTORS
+   Source-matched values from inspected OG page
+   ================================================== */
+
+.bsb-join-contributors {
+  width: 100%;
+  padding: 80px 24px;
+
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.81), rgba(255, 255, 255, 0.81)),
+    url("https://thisbeautifulsisterhood.org/wp-content/uploads/2025/10/Copy-of-This-Beautiful-Sisterhood-of-Books-3.png")
+      center center / cover no-repeat;
+
+  color: #111111;
+}
+
+.bsb-join-contributors-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.bsb-join-contributors .bsb-join-eyebrow {
+  margin: 0 0 24px;
+  text-align: center;
+
+  color: #1d1c1c;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.bsb-join-contributors .bsb-join-eyebrow em {
+  font-style: italic;
+}
+
+.bsb-join-contributors h2 {
+  max-width: 600px;
+  margin: 16px auto 24px;
+
+  text-align: center;
+
+  color: #1a202c;
+  background: rgba(250, 249, 246, 0.26);
+
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bsb-join-contributors-intro {
+  max-width: 600px;
+  margin: 0 auto 32px;
+
+  text-align: center;
+
+  color: #1a202c;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.bsb-join-contributors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: stretch;
+}
+
+.bsb-join-person {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 24px;
+
+  background: #97c0bc;
+  border: 0 !important;
+  border-radius: 12px;
+  box-shadow: none;
+
+  transition: background-color 0.15s ease;
+}
+
+.bsb-join-person:hover {
+  background: #80a19e;
+}
+
+.bsb-join-person::before {
+  content: none !important;
+}
+
+.bsb-contributor-icon {
+  box-sizing: content-box;
+
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+
+  margin: 0 20px 0 0;
+  padding: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #0a0a0a;
+  background: #d4af37;
+
+  border-radius: 7px;
+}
+
+.bsb-contributor-svg {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+
+.bsb-contributor-copy {
+  min-width: 0;
+}
+
+.bsb-join-person strong {
+  display: block;
+
+  margin: 5px 0 10px;
+
+  color: #080808;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.bsb-join-person span {
+  display: block;
+  margin: 0;
+
+  color: #131212;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* OG keeps three columns through tablet and stacks at mobile. */
+@media (max-width: 1024px) {
+  .bsb-join-contributors-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .bsb-join-contributors {
+    padding: 56px 20px;
+  }
+
+  .bsb-join-contributors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bsb-join-person {
+    padding: 24px;
+  }
+}
+
+
+/* ==================================================
+   SPONSORS
+   ================================================== */
+
+.bsb-join-sponsors {
+  width: 100%;
+
+  padding: 75px 40px 90px;
+
+  background: #ffffff;
+
+  text-align: center;
+}
+
+.bsb-join-sponsors-inner {
+  width: 100%;
+  max-width: 1215px;
+
+  margin: 0 auto;
+}
+
+.bsb-join-sponsors-inner > p {
+  font-size: 20px;
+}
+
+.bsb-join-sponsor-grid {
+  margin-top: 55px;
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 80px;
+
+  align-items: center;
+}
+
+.bsb-join-sponsor img {
+  display: block;
+
+  width: 100%;
+  max-width: 400px;
+
+  height: 250px;
+
+  margin: 0 auto 25px;
+
+  object-fit: contain;
+}
+
+.bsb-join-sponsor h3 {
+  margin: 0 0 5px;
+
+  font-size: 22px;
+}
+
+.bsb-newcomb-title {
+  color: #006747;
+}
+
+.bsb-caids-title {
+  color: #02778b;
+}
+
+.bsb-join-sponsor p {
+  margin: 0;
+
+  font-size: 17px;
+}
+
+
+/* ==================================================
+   JOIN TABLET
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+  .bsb-join-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bsb-join-contributors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* ==================================================
+   JOIN MOBILE
+   ================================================== */
+
+@media (max-width: 767px) {
+
+  .bsb-join-hero {
+    min-height: 380px;
+
+    padding: 45px 20px;
+  }
+
+  .bsb-join-hero-box {
+    padding: 50px 20px;
+  }
+
+  .bsb-join-hero h1 {
+    font-size: 40px;
+  }
+
+  .bsb-join-intro {
+    padding: 60px 20px;
+  }
+
+  .bsb-join-intro-grid {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+  .bsb-join-contribute,
+  .bsb-join-team,
+  .bsb-join-contributors,
+  .bsb-join-sponsors {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .bsb-join-team-grid,
+  .bsb-join-sponsor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bsb-join-team h2,
+  .bsb-join-contributors h2,
+  .bsb-join-sponsors h2 {
+    font-size: 40px;
+  }
+
 }
