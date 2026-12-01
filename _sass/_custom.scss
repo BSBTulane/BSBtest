@@ -4402,3 +4402,535 @@
   }
 
 }
+
+
+/* ==================================================
+   STUDY SHORT-ESSAY PAGES
+   ================================================== */
+
+.bsb-essay-page {
+  width: 100%;
+  background: #ffffff;
+  color: #1c1917;
+}
+
+.bsb-essay-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px 90px;
+}
+
+.bsb-essay-header,
+.bsb-essay-copy,
+.bsb-essay-footnotes,
+.bsb-essay-resources {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bsb-essay-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.bsb-essay-header h1 {
+  margin: 0 0 24px;
+  padding: 22px 24px;
+  background: #d4d4d8;
+  color: #1c1917;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.bsb-essay-subtitle,
+.bsb-essay-byline {
+  color: #1c1917;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.bsb-essay-subtitle {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.bsb-essay-byline {
+  margin: 0;
+  font-weight: 600;
+}
+
+.bsb-essay-copy p,
+.bsb-essay-media-copy p,
+.bsb-essay-resources li {
+  color: #1c1917;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.58;
+}
+
+.bsb-essay-copy p {
+  margin: 0 0 28px;
+}
+
+.bsb-essay-copy strong {
+  font-weight: 700;
+}
+
+.bsb-essay-copy a,
+.bsb-essay-resources a {
+  color: #1c1917;
+  text-decoration: underline;
+}
+
+.bsb-essay-illustrations {
+  margin-top: 56px;
+}
+
+.bsb-essay-media-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  margin: 0 0 62px;
+}
+
+.bsb-essay-media-row figure {
+  margin: 0;
+  text-align: center;
+}
+
+.bsb-essay-media-row img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.bsb-essay-media-row figcaption {
+  margin-top: 10px;
+  color: #555555;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.bsb-essay-media-copy p {
+  margin: 0 0 20px;
+  font-size: 17px;
+}
+
+.bsb-essay-rule {
+  width: 100%;
+  max-width: 800px;
+  margin: 24px auto 38px;
+  border: 0;
+  border-top: 2px solid #71717a;
+}
+
+.bsb-essay-resources ul {
+  margin: 22px 0 0;
+  padding-left: 24px;
+}
+
+.bsb-essay-resources li {
+  margin-bottom: 14px;
+}
+
+.bsb-essay-footnotes p {
+  margin: 0 0 18px;
+  color: #1c1917;
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+
+  .bsb-essay-main {
+    padding: 42px 18px 64px;
+  }
+
+  .bsb-essay-header h1 {
+    padding: 18px;
+    font-size: 34px;
+  }
+
+  .bsb-essay-subtitle,
+  .bsb-essay-byline {
+    font-size: 17px;
+  }
+
+  .bsb-essay-copy p,
+  .bsb-essay-resources li {
+    font-size: 17px;
+  }
+
+  .bsb-essay-media-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 50px;
+  }
+
+  .bsb-essay-media-copy p {
+    font-size: 16px;
+  }
+
+}
+
+/* ==================================================
+   UNIVERSAL BSB ARTICLE / ESSAY LAYOUT
+   ================================================== */
+
+/*
+  Default content system for long-form BSB pages:
+  - 800px readable article width
+  - 50/50 illustrated rows
+  - 24px column gap
+  - source-scaled typography
+  - top-aligned media/text
+*/
+
+.bsb-essay-page .bsb-essay-header,
+.bsb-essay-page .bsb-essay-copy,
+.bsb-essay-page .bsb-essay-footnotes,
+.bsb-essay-page .bsb-essay-resources,
+.bsb-essay-page .bsb-essay-illustrations {
+  width: 100%;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* Main long-form article text */
+.bsb-essay-page .bsb-essay-copy p,
+.bsb-essay-page .bsb-essay-resources p {
+  margin: 0 0 28px;
+
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: clamp(20px, 1.4vw, 24px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+
+/* Resource lists */
+.bsb-essay-page .bsb-essay-resources li {
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: clamp(18px, 1.25vw, 22px);
+  line-height: 1.45;
+}
+
+
+/* Illustrated rows */
+.bsb-essay-page .bsb-essay-illustrations {
+  margin-top: 54px;
+}
+
+.bsb-essay-page .bsb-essay-media-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  column-gap: 24px;
+  row-gap: 0;
+
+  align-items: start;
+
+  margin: 0 0 48px;
+}
+
+.bsb-essay-page .bsb-essay-media-row figure {
+  width: 100%;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  text-align: center;
+}
+
+.bsb-essay-page .bsb-essay-media-row figure img {
+  display: block;
+
+  width: auto;
+  height: auto;
+  max-width: 100%;
+
+  margin: 0 auto;
+
+  object-fit: contain;
+}
+
+.bsb-essay-page .bsb-essay-media-row figcaption {
+  max-width: 100%;
+  margin: 8px auto 0;
+
+  color: #555;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+.bsb-essay-page .bsb-essay-media-copy {
+  padding-top: 0;
+}
+
+.bsb-essay-page .bsb-essay-media-copy p {
+  margin: 0 0 22px;
+
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: clamp(14px, 1.05vw, 18px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+
+/*
+  For the four Maud-page images, preserve the original source widths.
+  These widths are scoped to the Maud page so other essays can use
+  their own image proportions.
+*/
+.bsb-maud-page .bsb-essay-media-row:nth-child(1) figure img {
+  width: min(491px, 100%);
+}
+
+.bsb-maud-page .bsb-essay-media-row:nth-child(2) figure img {
+  width: min(386px, 100%);
+}
+
+.bsb-maud-page .bsb-essay-media-row:nth-child(3) figure img {
+  width: min(429px, 100%);
+}
+
+.bsb-maud-page .bsb-essay-media-row:nth-child(4) figure img {
+  width: min(401px, 100%);
+}
+
+
+/* Footnotes */
+.bsb-essay-page .bsb-essay-footnotes p {
+  margin: 0 0 18px;
+
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.5;
+}
+
+
+/* Mobile */
+@media (max-width: 767px) {
+
+  .bsb-essay-page .bsb-essay-copy p,
+  .bsb-essay-page .bsb-essay-resources p {
+    font-size: 18px;
+  }
+
+  .bsb-essay-page .bsb-essay-resources li {
+    font-size: 17px;
+  }
+
+  .bsb-essay-page .bsb-essay-illustrations {
+    max-width: 100%;
+    margin-top: 40px;
+  }
+
+  .bsb-essay-page .bsb-essay-media-row {
+    grid-template-columns: 1fr;
+    gap: 22px;
+
+    margin-bottom: 46px;
+  }
+
+  .bsb-essay-page .bsb-essay-media-row figure img {
+    width: auto !important;
+    max-width: min(100%, 390px);
+  }
+
+  .bsb-essay-page .bsb-essay-media-copy p {
+    font-size: 16px;
+  }
+
+}
+
+/* ==================================================
+   ORIGINAL DOCUMENT PAGES
+   ================================================== */
+
+.bsb-document-page {
+  width: 100%;
+  background: #ffffff;
+  color: #1c1917;
+}
+
+.bsb-document-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px 90px;
+}
+
+.bsb-document-inner {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.bsb-document-inner h1 {
+  margin: 0 0 24px;
+
+  color: #1c1917;
+
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: clamp(36px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.bsb-document-intro {
+  margin: 0 0 32px;
+
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: clamp(20px, 1.4vw, 24px);
+  line-height: 1.4;
+}
+
+.bsb-document-intro a {
+  color: #1c1917;
+  text-decoration: underline;
+}
+
+.bsb-document-embed {
+  width: 100%;
+  margin: 0 0 18px;
+}
+
+.bsb-document-embed iframe,
+
+.bsb-document-embed object {
+  display: block;
+
+  width: 100%;
+  height: 987px;
+
+  border: 1px solid #d4d4d8;
+  background: #faf9f6;
+}
+
+.bsb-document-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.bsb-document-links > a:first-child {
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 18px;
+
+  text-decoration: underline;
+}
+
+.bsb-document-download {
+  display: inline-block;
+
+  padding: 12px 20px;
+
+  background: #1c1917;
+  color: #ffffff !important;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+
+.bsb-document-download:hover,
+.bsb-document-download:focus {
+  background: #292524;
+  color: #ffffff !important;
+}
+
+.bsb-document-report-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  gap: 32px;
+
+  align-items: center;
+}
+
+.bsb-document-report-card img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+.bsb-document-report-card p {
+  margin: 0 0 24px;
+
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+
+  .bsb-document-main {
+    padding: 42px 18px 64px;
+  }
+
+  .bsb-document-inner h1 {
+    font-size: 34px;
+  }
+
+  .bsb-document-intro {
+    font-size: 18px;
+  }
+
+  .bsb-document-embed iframe,
+
+  .bsb-document-embed object {
+    height: 620px;
+  }
+
+  .bsb-document-links {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bsb-document-report-card {
+    grid-template-columns: 1fr;
+  }
+
+}
