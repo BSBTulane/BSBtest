@@ -18,7 +18,7 @@ permalink: /report-on-the-womens-department/
         </a>
 
         <div class="bsb-search-nav-menu">
-          <a href="{{ '/subjects.html' | relative_url }}">Genres</a>
+          <a href="{{ '/genres.html' | relative_url }}">Genres</a>
           <a href="{{ '/subjects.html' | relative_url }}">Keywords</a>
           <a href="{{ '/locations.html' | relative_url }}">States</a>
           <a href="{{ '/authors/' | relative_url }}">Authors</a>

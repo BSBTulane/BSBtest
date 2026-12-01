@@ -18,7 +18,7 @@ permalink: /mauds-sisterhood-in-library-history/
         </a>
 
         <div class="bsb-search-nav-menu">
-          <a href="{{ '/subjects.html' | relative_url }}">Genres</a>
+          <a href="{{ '/genres.html' | relative_url }}">Genres</a>
           <a href="{{ '/subjects.html' | relative_url }}">Keywords</a>
           <a href="{{ '/locations.html' | relative_url }}">States</a>
           <a href="{{ '/authors/' | relative_url }}">Authors</a>
@@ -82,7 +82,7 @@ permalink: /mauds-sisterhood-in-library-history/
 
       <div class="bsb-essay-media-row">
         <figure>
-          <img src="{{ '/assets/img/bsb/1885nationalwomenschristiantemperanceunionexhibit.jpeg' | relative_url }}" alt="A pavilion with booths and three American flags hung next to a sign that reads "National Women's Christian Temperance Union".">
+          <img src="{{ '/assets/img/bsb/1885nationalwomenschristiantemperanceunionexhibit.jpeg' | relative_url }}" alt="A pavilion with booths and three American flags hung next to a sign that reads &quot;National Women's Christian Temperance Union&quot;.">
           <figcaption><em>Kenneth R. Speth Collection</em></figcaption>
         </figure>
         <div class="bsb-essay-media-copy">
