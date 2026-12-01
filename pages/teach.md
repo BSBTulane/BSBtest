@@ -294,8 +294,28 @@ permalink: /teach.html
       display: none !important;
     }
 
-    .bsb-bib-details[open] > .bsb-bib-item {
-      background: #ffffff;
+    /* Match the original bibliography: sage at rest, white on hover/open. */
+    .bsb-teach-page .bsb-bib-details > .bsb-bib-item {
+      transition: background-color 0.20s ease, color 0.20s ease;
+    }
+
+    @media (hover: hover) {
+      .bsb-teach-page .bsb-bib-details > .bsb-bib-item:hover {
+        background-color: #ffffff;
+        color: #1a202c;
+      }
+    }
+
+    .bsb-teach-page .bsb-bib-details > .bsb-bib-item:focus-visible,
+    .bsb-teach-page .bsb-bib-details[open] > .bsb-bib-item {
+      background-color: #ffffff;
+      color: #1a202c;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bsb-teach-page .bsb-bib-details > .bsb-bib-item {
+        transition: none;
+      }
     }
 
     .bsb-bib-item {
