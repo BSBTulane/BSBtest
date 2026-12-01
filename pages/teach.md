@@ -159,7 +159,11 @@ permalink: /teach.html
           <details class="bsb-bib-details">
             <summary class="bsb-bib-item">
               <span>Women’s Rights</span>
-              <span class="bsb-bib-chevron">⌄</span>
+              <span class="bsb-bib-chevron" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M4.5 8.5L12 16L19.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
             </summary>
 
             <div class="bsb-bib-panel">
@@ -176,7 +180,11 @@ permalink: /teach.html
           <details class="bsb-bib-details">
             <summary class="bsb-bib-item">
               <span>Race and Gender</span>
-              <span class="bsb-bib-chevron">⌄</span>
+              <span class="bsb-bib-chevron" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M4.5 8.5L12 16L19.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
             </summary>
 
             <div class="bsb-bib-panel">
@@ -208,7 +216,11 @@ permalink: /teach.html
           <details class="bsb-bib-details">
             <summary class="bsb-bib-item">
               <span>Digital Humanities &amp; Archives</span>
-              <span class="bsb-bib-chevron">⌄</span>
+              <span class="bsb-bib-chevron" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M4.5 8.5L12 16L19.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
             </summary>
 
             <div class="bsb-bib-panel">
@@ -233,7 +245,11 @@ permalink: /teach.html
           <details class="bsb-bib-details">
             <summary class="bsb-bib-item">
               <span>Reconstruction and the South</span>
-              <span class="bsb-bib-chevron">⌄</span>
+              <span class="bsb-bib-chevron" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M4.5 8.5L12 16L19.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
             </summary>
 
             <div class="bsb-bib-panel">
@@ -282,10 +298,6 @@ permalink: /teach.html
       background: #ffffff;
     }
 
-    .bsb-bib-details[open] .bsb-bib-chevron {
-      transform: rotate(180deg);
-    }
-
     .bsb-bib-item {
       width: 100%;
       box-sizing: border-box;
@@ -305,9 +317,51 @@ permalink: /teach.html
       content: "";
     }
 
-    .bsb-bib-chevron {
-      flex: 0 0 auto;
-      transition: transform 0.18s ease;
+    /* Match the original Kadence accordion's right-aligned chevron. */
+    .bsb-bib-details > .bsb-bib-item > .bsb-bib-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      margin: 0 0 0 auto;
+      padding: 0;
+      position: static;
+      line-height: 0;
+      color: #718096;
+      transform-origin: center;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .bsb-bib-details > .bsb-bib-item > .bsb-bib-chevron svg {
+      display: block;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      padding: 0;
+      fill: none;
+    }
+
+    .bsb-bib-details:not([open]) > .bsb-bib-item > .bsb-bib-chevron {
+      transform: rotate(0deg);
+    }
+
+    .bsb-bib-details[open] > .bsb-bib-item > .bsb-bib-chevron {
+      transform: rotate(180deg);
+    }
+
+    .bsb-bib-details > .bsb-bib-item:hover > .bsb-bib-chevron,
+    .bsb-bib-details > .bsb-bib-item:focus-visible > .bsb-bib-chevron {
+      color: #4a5568;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bsb-bib-details > .bsb-bib-item > .bsb-bib-chevron {
+        transition: none;
+      }
     }
 
     .bsb-bib-panel {
