@@ -27,7 +27,7 @@ permalink: /black-women-and-the-1884-world-fair/
 
         <div class="bsb-search-nav-menu">
 
-          <a href="{{ '/subjects.html' | relative_url }}">
+          <a href="{{ '/genres.html' | relative_url }}">
             Genres
           </a>
 

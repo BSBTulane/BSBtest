@@ -3983,3 +3983,422 @@
   }
 
 }
+
+
+/* ==================================================
+   BLACK WOMEN & THE 1884 WORLD'S FAIR
+   ================================================== */
+
+.bsb-black-women-page {
+  width: 100%;
+  background: #ffffff;
+  color: #1c1917;
+}
+
+.bsb-black-women-main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 28px 90px;
+}
+
+
+/* ==================================================
+   EXHIBIT INTRO
+   ================================================== */
+
+.bsb-black-women-header {
+  max-width: 800px;
+  margin: 0 auto 62px;
+  text-align: center;
+}
+
+.bsb-black-women-header h1 {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #1c1917;
+
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: clamp(40px, 5vw, 58px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.bsb-black-women-rule {
+  width: 96px;
+  height: 2px;
+  margin: 28px auto;
+  background: #71717a;
+}
+
+.bsb-black-women-intro {
+  margin: 0;
+  color: #3e593b;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 400;
+  line-height: 1.48;
+}
+
+.bsb-black-women-editors {
+  margin: 24px 0 0;
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.4;
+}
+
+
+/* ==================================================
+   EXHIBIT CAROUSEL — OG STYLE
+   ================================================== */
+
+.bsb-black-women-carousel {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto 58px;
+}
+
+.bsb-black-women-carousel-shell {
+  position: relative;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 520px;
+}
+
+/*
+  Important: the OG shows exactly one slide at a time.
+  This inner viewport clips the neighboring slides while
+  leaving room outside it for the previous/next arrows.
+*/
+.bsb-black-women-carousel-viewport {
+  width: min(640px, calc(100% - 160px));
+  overflow: hidden;
+}
+
+.bsb-black-women-carousel-track {
+  width: 100%;
+  display: flex;
+
+  transform: translateX(0);
+  transition: transform 0.55s ease-in-out;
+  will-change: transform;
+}
+
+.bsb-black-women-slide {
+  width: 100%;
+  min-width: 100%;
+  flex: 0 0 100%;
+
+  text-align: center;
+}
+
+.bsb-black-women-slide h2 {
+  min-height: 64px;
+  margin: 0 auto 16px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  color: #1c1917;
+
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+
+.bsb-black-women-slide h2 {
+  overflow-wrap: anywhere;
+}
+
+.bsb-black-women-slide > a:first-of-type {
+  display: block;
+  width: 100%;
+}
+
+.bsb-black-women-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.bsb-black-women-carousel-button {
+  display: inline-block;
+
+  margin-top: 24px;
+  padding: 15px 24px;
+
+  color: #ffffff !important;
+  background: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+
+  line-height: 1;
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+
+.bsb-black-women-carousel-button:hover,
+.bsb-black-women-carousel-button:focus {
+  color: #ffffff !important;
+  background: #292524;
+  text-decoration: none !important;
+}
+
+.bsb-black-women-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+
+  width: 46px;
+  height: 46px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #f1f1f1;
+  color: #1c1917;
+
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transform: translateY(-25%);
+}
+
+.bsb-black-women-carousel-arrow:hover,
+.bsb-black-women-carousel-arrow:focus {
+  background: #e5e5e5;
+  outline: none;
+}
+
+.bsb-black-women-carousel-prev {
+  left: 70px;
+}
+
+.bsb-black-women-carousel-next {
+  right: 70px;
+}
+
+.bsb-black-women-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 2px;
+}
+
+.bsb-black-women-carousel-dots button {
+  width: 9px;
+  height: 9px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #d4d4d4;
+
+  cursor: pointer;
+}
+
+.bsb-black-women-carousel-dots button.is-active {
+  background: #3b3b3b;
+}
+
+
+/* ==================================================
+   RECOVERING AN EXCLUSION
+   ================================================== */
+
+.bsb-black-women-recovery {
+  max-width: 820px;
+  margin: 42px auto 0;
+}
+
+.bsb-black-women-recovery::before {
+  content: "";
+
+  display: block;
+
+  width: 96px;
+  height: 2px;
+
+  margin: 0 auto 28px;
+
+  background: #71717a;
+}
+
+.bsb-black-women-recovery blockquote {
+  margin: 0 0 42px;
+  padding: 0 0 0 24px;
+
+  color: #1c1917;
+  background: transparent;
+
+  border: 0;
+  border-left: 5px solid #1c1917;
+}
+
+.bsb-black-women-recovery blockquote p {
+  margin: 0 0 16px;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.bsb-black-women-recovery blockquote cite {
+  display: block;
+
+  color: #4a5568;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.bsb-black-women-recovery-copy h2 {
+  margin: 0 0 22px;
+
+  color: #1c1917;
+
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bsb-black-women-recovery-copy p {
+  margin: 0 0 20px;
+
+  color: #1c1917;
+
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.62;
+}
+
+
+/* ==================================================
+   BLACK WOMEN PAGE RESPONSIVE
+   ================================================== */
+
+@media (max-width: 900px) {
+
+  .bsb-black-women-carousel-viewport {
+    width: min(640px, calc(100% - 120px));
+  }
+
+  .bsb-black-women-carousel-prev {
+    left: 20px;
+  }
+
+  .bsb-black-women-carousel-next {
+    right: 20px;
+  }
+
+}
+
+@media (max-width: 767px) {
+
+  .bsb-black-women-main {
+    padding: 46px 18px 64px;
+  }
+
+  .bsb-black-women-header {
+    margin-bottom: 42px;
+  }
+
+  .bsb-black-women-carousel-shell {
+    min-height: 0;
+  }
+
+  .bsb-black-women-carousel-viewport {
+    width: calc(100% - 74px);
+  }
+
+  .bsb-black-women-slide h2 {
+    min-height: 0;
+    margin-bottom: 14px;
+
+    font-size: 19px;
+  }
+
+  .bsb-black-women-carousel-arrow {
+    width: 36px;
+    height: 36px;
+
+    font-size: 27px;
+  }
+
+  .bsb-black-women-carousel-prev {
+    left: 0;
+  }
+
+  .bsb-black-women-carousel-next {
+    right: 0;
+  }
+
+  .bsb-black-women-carousel-button {
+    margin-top: 18px;
+    padding: 13px 18px;
+    font-size: 13px;
+  }
+
+  .bsb-black-women-carousel-dots {
+    margin-top: 18px;
+  }
+
+  .bsb-black-women-recovery {
+    margin-top: 42px;
+  }
+
+  .bsb-black-women-recovery blockquote {
+    padding-left: 18px;
+  }
+
+  .bsb-black-women-recovery blockquote p,
+  .bsb-black-women-recovery-copy p {
+    font-size: 16px;
+  }
+
+  .bsb-black-women-recovery-copy h2 {
+    font-size: 27px;
+  }
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bsb-black-women-carousel-track {
+    transition: none;
+  }
+
+}
